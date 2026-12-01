@@ -145,7 +145,7 @@ a { color: inherit; }
   background: linear-gradient(180deg, var(--surface-default) 0%, var(--surface-hero-tint) 45%, var(--surface-default) 100%); }
 .hero__text { position: absolute; left: 40px; top: 254px; z-index: 2; width: 671px; display: flex; flex-direction: column; align-items: flex-start; }
 .hero__text .h1 { margin-top: 27px; }
-.hero .h1 { font-size: 64px; }
+.hero .h1 { font-size: 58px; }
 .hero__sub { margin-top: 27px; color: var(--text-primary); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
 .btn--accent { background: var(--accent); color: var(--text-on-dark); }
@@ -427,7 +427,7 @@ a { color: inherit; }
 @media (max-width: 1279px) {
   .hero__inner { height: 880px; }
   .hero__text { top: 230px; width: 520px; }
-  .hero .h1 { font-size: 52px; }
+  .hero .h1 { font-size: 48px; }
   .hero-visual { transform: scale(.8); transform-origin: top right; }
   .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 64px); margin: 0 auto; }
   .weekly { gap: 16px; }
@@ -445,7 +445,7 @@ a { color: inherit; }
   .glass-phone { left: calc(50% - 159px); }
   .hero-chip--tone { left: 4%; top: 300px; }
   .hero-chip--photo { left: auto; right: 4%; top: 430px; }
-  .hero .h1 { font-size: 52px; }
+  .hero .h1 { font-size: 48px; }
 }
 
 @media (max-width: 1023px) {
@@ -478,7 +478,7 @@ a { color: inherit; }
   .site-header--clear + main { margin-top: -64px; }
   .hero__inner { padding: 94px 0 0; }
   .hero__text { padding: 0 var(--page-margin); }
-  .hero__text .h1 { margin-top: 16px; max-width: 350px; font-size: 38px; }
+  .hero__text .h1 { margin-top: 16px; max-width: 350px; font-size: 34px; }
   .hero__actions { gap: 8px; }
   .hero__actions .btn { padding-inline: 18px; font-size: 14px; }
   .hero__glow { top: 64px; }
@@ -708,6 +708,8 @@ a { color: inherit; }
 /* Weight wave (CTA heading): letters gain weight near the pointer */
 .weight-wave .ww-word { display: inline-block; white-space: nowrap; }
 .weight-wave .ww-ch { display: inline-block; white-space: pre; font-variation-settings: "wght" 400; }
+.weight-wave .ww-line { white-space: nowrap; }
+.weight-wave.ww-measure .ww-ch { font-variation-settings: "wght" 400 !important; }
 
 /* Statement: scroll-linked word fill (JS adds .is-scrubbing) */
 .statement .lead.is-scrubbing .w { color: rgba(28, 29, 39, 0.18); transition: color .35s ease; }

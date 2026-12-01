@@ -21,6 +21,40 @@
 
   const comps = [];
 
+  // Bold letters are wider, so a word at the end of a line could jump to the next line while the
+  // swell passes. Measure the line breaks at the regular weight once, then glue each line together
+  // (nowrap) so the wave can only change letter shapes, never the line layout. Re-measured on resize.
+  const lockLines = (el) => {
+    el.querySelectorAll('.ww-line').forEach((line) => line.replaceWith(...line.childNodes));
+    el.classList.add('ww-measure');
+    const lines = [];
+    let cur = null, top = null;
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR' && getComputedStyle(node).display !== 'none') { cur = null; top = null; return; }
+      if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('ww-word')) {
+        const t = node.offsetTop;
+        if (cur === null || Math.abs(t - top) > 2) { cur = []; lines.push(cur); top = t; }
+      }
+      if (cur) cur.push(node);
+    });
+    lines.forEach((nodes) => {
+      while (nodes.length && nodes[nodes.length - 1].nodeType === Node.TEXT_NODE) nodes.pop(); // keep the break-space outside
+      if (!nodes.length) return;
+      const line = document.createElement('span');
+      line.className = 'ww-line';
+      nodes[0].before(line);
+      line.append(...nodes);
+    });
+    el.classList.remove('ww-measure');
+  };
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => els.forEach(lockLines), 150);
+  });
+  // Web fonts change letter widths: measure again once they have loaded.
+  if (document.fonts) document.fonts.ready.then(() => els.forEach(lockLines));
+
   els.forEach((el) => {
     const label = el.textContent.replace(/\s+/g, ' ').trim();
     el.setAttribute('aria-label', label);
@@ -49,6 +83,8 @@
         el.appendChild(word);
       });
     });
+
+    lockLines(el);
 
     const fx = S(-0.2, 150, 22); // swell position across the width: 0 = left edge, 1 = right edge
     const fy = S(0.5, 150, 22);  // swell position down the heading: 0 = top, 1 = bottom
