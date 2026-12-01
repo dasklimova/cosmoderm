@@ -12,7 +12,7 @@
   const step = (s, dt) => { const a = -s.k * (s.x - s.t) - s.c * s.v; s.v += a * dt; s.x += s.v * dt; };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // Familjen Grotesk (brand heading font) is variable from 400 to 700.
+  // Montserrat (brand heading font) is variable from 400 to 700.
   const LIGHT = 400, BOLD = 700;
   const SPREAD = 0.13;     // width of the swell, share of the heading width (original value)
   const ROWS = 0.9;        // vertical reach of the swell in line-heights (multi-line headings)

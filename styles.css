@@ -29,7 +29,7 @@
   --content: 1312px;
   --radius-full: 999px;
 
-  --font-heading: "Familjen Grotesk", system-ui, sans-serif;
+  --font-heading: "Montserrat", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-logo: "Cormorant SC", Georgia, serif;
 }
@@ -145,6 +145,7 @@ a { color: inherit; }
   background: linear-gradient(180deg, var(--surface-default) 0%, var(--surface-hero-tint) 45%, var(--surface-default) 100%); }
 .hero__text { position: absolute; left: 40px; top: 254px; z-index: 2; width: 671px; display: flex; flex-direction: column; align-items: flex-start; }
 .hero__text .h1 { margin-top: 27px; }
+.hero .h1 { font-size: 64px; }
 .hero__sub { margin-top: 27px; color: var(--text-primary); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
 .btn--accent { background: var(--accent); color: var(--text-on-dark); }
