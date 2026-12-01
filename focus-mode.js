@@ -1,4 +1,4 @@
-// Focus mode — ported from DesignBookmark "Focus mode" (motion-src/focus-mode + shared/motion.js),
+// Focus mode - ported from DesignBookmark "Focus mode" (motion-src/focus-mode + shared/motion.js),
 // adapted to CosmoDerm's home-care reminders.
 // Every reminder has y, scale, opacity and a wobble on springs. A new one drops in on top, the others
 // are pushed down and the fourth slides away under the bar. "Тихий режим" on: the reminders stack up
@@ -38,7 +38,7 @@
   // The switch itself is a real, keyboard-reachable control.
   wrap.innerHTML = `
     <div class="fc-list" aria-hidden="true"></div>
-    <p class="fc-calm" aria-live="polite">Нагадування на паузі — повернуться, щойно вимкнете</p>
+    <p class="fc-calm" aria-live="polite">Нагадування на паузі - повернуться, щойно вимкнете</p>
     <div class="fc-bar">
       <span class="icon-badge" aria-hidden="true"><img src="${ICON('moon')}" width="20" height="20" alt=""></span>
       <span class="fc-lbl" id="fc-lbl">Тихий режим</span>

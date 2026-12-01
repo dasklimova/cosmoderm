@@ -201,7 +201,7 @@
         quizResult.textContent = '';
         openBooking('quiz', opt);
       } else {
-        quizResult.innerHTML = 'Чудово! Якщо захочете підтримати результат — <a href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">напишіть нам в Instagram</a>.';
+        quizResult.innerHTML = 'Чудово! Якщо захочете підтримати результат - <a href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">напишіть нам в Instagram</a>.';
       }
     });
   });

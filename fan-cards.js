@@ -1,4 +1,4 @@
-// Fan cards — ported from DesignBookmark "Fan cards" (motion-src/fan-cards + shared/motion.js).
+// Fan cards - ported from DesignBookmark "Fan cards" (motion-src/fan-cards + shared/motion.js).
 // One fan spring spreads the stack (offset + rotation around the bottom edge); each card has its
 // own lift and scale spring for hover. Fans and browses by itself until the pointer comes in.
 // Springs kept from the original: fan 220/18, lift 420/20, scale 420/22, click kick -260,
@@ -19,7 +19,7 @@
   const cards = [...fan.querySelectorAll('.fan-card')].map((el) => ({
     el, i: Number(el.dataset.i), lift: S(0, 420, 20), sc: S(1, 420, 22),
   }));
-  const front = cards.find((c) => c.i === 1);         // «Тиждень 6» — the latest photo sits on top
+  const front = cards.find((c) => c.i === 1);         // «Тиждень 6» - the latest photo sits on top
   const f = S(reduce ? 1 : 0, 220, 18);               // 0 = stacked, 1 = fanned out
   let hot = -1, clock = 0, userUntil = 0, inside = false, visible = false;
 

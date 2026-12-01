@@ -2,7 +2,7 @@
 // Props (data attributes on [data-compare]):
 //   data-before-src / data-after-src     image URLs (if missing: coloured placeholder with a label)
 //   data-before-label / data-after-label label text (default "До" / "Після")
-//   data-demo-veil                       soft white veil on "before" — only for the demo, while both
+//   data-demo-veil                       soft white veil on "before" - only for the demo, while both
 //                                        sides use the same photo; drop it once real photos are in
 // The "after" image sits on top and is revealed from the left with clip-path while a divider with a
 // round handle sweeps left → right (eased). Labels fade in on their sides. Sequence: 0 → middle,
@@ -98,7 +98,7 @@
       render();
     };
     root.addEventListener('pointerdown', (e) => {
-      // On touch, only the handle drags — so a finger scrolling the page doesn't jump the divider.
+      // On touch, only the handle drags - so a finger scrolling the page doesn't jump the divider.
       if (e.pointerType === 'touch' && !e.target.closest('.cmp__handle')) return;
       playing = false; played = true;
       root.setPointerCapture(e.pointerId);

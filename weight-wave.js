@@ -1,4 +1,4 @@
-// Weight wave — ported from DesignBookmark "Weight wave" (motion-src/weight-wave + shared/motion.js).
+// Weight wave - ported from DesignBookmark "Weight wave" (motion-src/weight-wave + shared/motion.js).
 // Each letter's weight is a spring pulled toward a bell curve around the pointer, so a swell of
 // bold rolls through the heading as you move. With nobody pointing, the swell sweeps by itself.
 // Springs are kept from the original: letters 260/22, swell position 150/22, 4 sub-steps per frame.

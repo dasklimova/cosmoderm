@@ -1,4 +1,4 @@
-# CosmoDerm landing — project instructions
+# CosmoDerm landing - project instructions
 
 Before any change to this site, follow the rules in Guideline.md (in Ukrainian):
 

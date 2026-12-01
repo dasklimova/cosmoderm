@@ -1,4 +1,4 @@
-// Home page chat — a looping visual demo of the AI chat (section «Питання між візитами»).
+// Home page chat - a looping visual demo of the AI chat (section «Питання між візитами»).
 // When the section is on screen: the patient's question appears → the assistant "types" → the answer →
 // the triage card slides in and its tag pops → quick replies → a question is typed into the AI-chat field
 // and "sent". Pause, then the scene replays. Off screen everything stays visible and still.

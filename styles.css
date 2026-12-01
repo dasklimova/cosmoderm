@@ -1,4 +1,4 @@
-/* CosmoDerm v3 — tokens mirror Figma variables (Color tokens, Spacing & Radius) */
+/* CosmoDerm v3 - tokens mirror Figma variables (Color tokens, Spacing & Radius) */
 :root {
   --text-primary: #1c1d27;
   --text-secondary: rgba(28, 29, 39, 0.65);
@@ -684,7 +684,7 @@ a { color: inherit; }
 .statement .lead.is-scrubbing .w { color: rgba(28, 29, 39, 0.18); transition: color .35s ease; }
 .statement .lead.is-scrubbing .w.is-on { color: var(--text-primary); }
 
-/* Very narrow phones (≤359px): the footer links wrap to two rows, and a "·" would start the second row — drop the dots there. */
+/* Very narrow phones (≤359px): the footer links wrap to two rows, and a "·" would start the second row - drop the dots there. */
 @media (max-width: 359px) {
   .footer-links { gap: 0 18px; }
   .footer-links li + li::before { content: none; }
