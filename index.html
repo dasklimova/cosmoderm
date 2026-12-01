@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Familjen+Grotesk:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261201d">
 </head>
 <body>
 
@@ -17,6 +17,9 @@
   <div class="header-actions">
     <a class="btn btn--m btn--secondary" href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">
       <img src="assets/icons/instagram.svg" width="16" height="16" alt="">Instagram
+    </a>
+    <a class="btn btn--m btn--secondary btn--ai" href="chat.html" aria-label="Перейти в AI-чат">
+      <img src="assets/icons/sparkle.svg" width="16" height="16" alt=""><span class="btn--ai__label" aria-hidden="true">Перейти в AI-чат</span>
     </a>
     <button class="btn btn--m btn--primary" type="button" data-booking="header">Записатися</button>
   </div>
@@ -151,14 +154,15 @@
   <section class="chat-section" aria-labelledby="chat-title">
     <img class="blob blob--lavender" src="assets/img/blob-lavender.svg" width="1020" height="1020" alt="">
     <img class="blob blob--pink" src="assets/img/blob-pink.svg" width="820" height="820" alt="">
-    <div class="chat-thread">
+    <div class="chat-thread" data-home-chat>
       <h2 class="h2" id="chat-title">Питання між візитами —<br class="d-only"> без&nbsp;тривоги</h2>
       <div class="bubble bubble--patient">Після пілінгу шкіра трохи почервоніла. Це нормально?</div>
       <div class="assistant-row">
         <span class="avatar" aria-hidden="true">CD</span>
         <div class="bubble bubble--assistant">
           <span class="bubble__tag">✦ За планом вашого курсу</span>
-          Я зберегла ваше фото й питання та передала їх лікарці. Вона відповість у робочий час. Поки що — без нових засобів.
+          <span class="hc-text">Я зберегла ваше фото й питання та передала їх лікарці. Вона відповість у робочий час. Поки що — без нових засобів.</span>
+          <span class="hc-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
       </div>
       <div class="triage">
@@ -171,19 +175,19 @@
         </div>
         <span class="tag tag--success-soft">Передано</span>
       </div>
-      <div class="quick-replies" aria-hidden="true">
-        <span class="chip chip--outline">Коли наступне фото?</span>
-        <span class="chip chip--outline"><span class="d-only">Що з доглядом сьогодні?</span><span class="m-only">Догляд сьогодні?</span></span>
+      <div class="quick-replies">
+        <a class="chip chip--outline" href="chat.html?q=Коли наступне фото?">Коли наступне фото?</a>
+        <a class="chip chip--outline" href="chat.html?q=Що з доглядом сьогодні?" aria-label="Що з доглядом сьогодні?"><span class="d-only">Що з доглядом сьогодні?</span><span class="m-only">Догляд сьогодні?</span></a>
       </div>
-      <div class="ai-chat" aria-hidden="true">
+      <a class="ai-chat" href="chat.html" aria-label="Відкрити AI-чат">
         <div class="ai-chat__head">
           <span class="ai-chat__title">AI Чат</span>
           <span class="ai-chat__desc">Ваш помічник з питань здоров’я</span>
           <img class="ai-chat__line" src="assets/img/ai-chat-line.svg" width="446" height="6" alt="">
           <span class="ai-chat__status">Онлайн</span>
         </div>
-        <div class="ai-chat__field"><span>Запитайте про здоров’я…</span><span class="ai-chat__send">↑</span></div>
-      </div>
+        <div class="ai-chat__field" aria-hidden="true"><span class="ai-chat__placeholder">Запитайте про здоров’я…</span><span class="ai-chat__send">↑</span></div>
+      </a>
     </div>
   </section>
 
@@ -268,6 +272,7 @@
       <li><a href="#how">Як це працює</a></li>
       <li><a href="#features">Можливості</a></li>
       <li><a href="#safety">Безпека</a></li>
+      <li><a href="chat.html">AI-чат</a></li>
       <li><a href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </div>
@@ -365,10 +370,11 @@
   </div>
 </dialog>
 
-<script src="script.js"></script>
-<script src="weight-wave.js"></script>
-<script src="fan-cards.js"></script>
-<script src="focus-mode.js"></script>
-<script src="compare.js"></script>
+<script src="script.js?v=20261201d"></script>
+<script src="weight-wave.js?v=20261201d"></script>
+<script src="fan-cards.js?v=20261201d"></script>
+<script src="focus-mode.js?v=20261201d"></script>
+<script src="compare.js?v=20261201d"></script>
+<script src="home-chat.js?v=20261201d"></script>
 </body>
 </html>

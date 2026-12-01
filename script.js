@@ -137,6 +137,12 @@
   });
 
   $$('[data-booking]').forEach((btn) => btn.addEventListener('click', () => openBooking(btn.dataset.booking, btn)));
+  // Deep link from other pages (e.g. chat.html → index.html?book=chat): open the booking form straight away.
+  const bookFrom = new URLSearchParams(location.search).get('book');
+  if (bookFrom) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    openBooking(bookFrom.slice(0, 40), $('[data-booking="header"]'));
+  }
   dialog.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) closeBooking();
     else if (e.target === dialog) closeBooking(); // click on backdrop

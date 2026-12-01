@@ -1,0 +1,11 @@
+name = "cosmoderm-ai"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Сайти, яким дозволено звертатися до цього сервера (через кому).
+ALLOWED_ORIGINS = "https://dasklimova.github.io,http://localhost:5173"
+
+# Ключ Anthropic НЕ пишемо сюди. Додайте його як секрет:
+#   npx wrangler secret put ANTHROPIC_API_KEY
