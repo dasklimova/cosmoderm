@@ -8,52 +8,53 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Familjen+Grotesk:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261201f">
+  <link rel="stylesheet" href="styles.css?v=20261201g">
 </head>
 <body>
 
-<header class="site-header" id="top">
+<header class="site-header site-header--clear" id="top">
   <a class="logo" href="#top" aria-label="CosmoDerm - на початок сторінки">CosmoDerm</a>
-  <div class="header-actions">
-    <a class="btn btn--m btn--secondary btn--ai" href="chat.html" aria-label="Перейти в AI-чат">
-      <img src="assets/icons/sparkle.svg" width="16" height="16" alt=""><span class="btn--ai__label" aria-hidden="true">Перейти в AI-чат</span>
-    </a>
-    <button class="btn btn--m btn--primary" type="button" data-booking="header">Записатися</button>
-  </div>
 </header>
 
 <main>
   <!-- Section / Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <span class="chip chip--floating">
-      <img src="assets/icons/sparkle.svg" width="16" height="16" alt="">
-      <span class="d-only">AI-щоденник шкіри - тепер у CosmoDerm</span><span class="m-only">AI-щоденник шкіри у CosmoDerm</span>
-    </span>
-    <h1 class="h1 weight-wave" id="hero-title" data-weight-wave data-weight-wave-min="0.55">Бачте, як змінюється<br class="d-only"> ваша шкіра - разом<br class="d-only"> з&nbsp;вашим лікарем</h1>
-    <p class="hero__sub body-18 muted-60">Фото, план лікування й питання між візитами - в одному місці</p>
-
-    <div class="hero-visual">
-      <img class="hero-visual__portrait" src="assets/img/hero-portrait.jpg" width="720" height="640" alt="Жінка зі світлою доглянутою шкірою дивиться в камеру" fetchpriority="high">
-      <div class="fade fade--left"></div>
-      <div class="fade fade--right"></div>
-      <div class="fade fade--top"></div>
-      <div class="fade fade--bottom"></div>
-
-      <div class="glass-phone" aria-hidden="true">
-        <div class="glass-phone__island"></div>
-        <p class="glass-phone__title">Фото тижня 6<br>збережено</p>
-        <div class="glass-phone__scan"></div>
-        <div class="chat-input">
-          <span>Запитати лікаря…</span>
-          <span class="send-btn"><img src="assets/icons/arrow-up-white.svg" width="16" height="16" alt=""></span>
+    <div class="hero__glow" aria-hidden="true"><span class="hero__glow-a"></span><span class="hero__glow-b"></span></div>
+    <div class="hero__inner">
+      <div class="hero__text">
+        <span class="chip chip--floating">
+          <img src="assets/icons/sparkle.svg" width="16" height="16" alt="">
+          <span class="d-only">AI-щоденник шкіри - тепер у CosmoDerm</span><span class="m-only">AI-щоденник шкіри у CosmoDerm</span>
+        </span>
+        <h1 class="h1 weight-wave" id="hero-title" data-weight-wave data-weight-wave-min="0.55">Бачте, як змінюється<br class="d-only"> ваша шкіра - разом<br class="d-only"> з&nbsp;вашим лікарем</h1>
+        <p class="hero__sub body-18">Фото, план лікування й питання між візитами - в одному місці</p>
+        <div class="hero__actions">
+          <a class="btn btn--m btn--lavender" href="chat.html">
+            <img src="assets/icons/sparkle-white.svg" width="16" height="16" alt="">Перейти в AI-чат
+          </a>
+          <button class="btn btn--m btn--secondary" type="button" data-booking="hero">Записатися</button>
         </div>
       </div>
 
-      <span class="chip chip--floating hero-chip hero-chip--tone">Тон шкіри · стабільний</span>
-      <span class="chip chip--floating chip--success hero-chip hero-chip--photo">
-        <img src="assets/icons/camera-green.svg" width="16" height="16" alt="">
-        <span class="d-only">Фото в однакових умовах</span><span class="m-only">Однакові умови</span>
-      </span>
+      <div class="hero-visual">
+        <img class="hero-visual__portrait" src="assets/img/hero-woman.jpg" width="831" height="865" alt="Жінка з доглянутою шкірою дивиться в камеру" fetchpriority="high">
+
+        <div class="glass-phone" aria-hidden="true">
+          <div class="glass-phone__island"></div>
+          <p class="glass-phone__title">Фото тижня 6<br>збережено</p>
+          <div class="glass-phone__scan"></div>
+          <div class="chat-input">
+            <span>Запитати лікаря…</span>
+            <span class="send-btn"><img src="assets/icons/arrow-up-white.svg" width="16" height="16" alt=""></span>
+          </div>
+        </div>
+
+        <span class="chip chip--floating hero-chip hero-chip--tone">Тон шкіри · стабільний</span>
+        <span class="chip chip--floating chip--success hero-chip hero-chip--photo">
+          <img src="assets/icons/camera-green.svg" width="16" height="16" alt="">
+          <span class="d-only">Фото в однакових умовах</span><span class="m-only">Однакові умови</span>
+        </span>
+      </div>
     </div>
   </section>
 
@@ -367,11 +368,11 @@
   </div>
 </dialog>
 
-<script src="script.js?v=20261201f"></script>
-<script src="weight-wave.js?v=20261201f"></script>
-<script src="fan-cards.js?v=20261201f"></script>
-<script src="focus-mode.js?v=20261201f"></script>
-<script src="compare.js?v=20261201f"></script>
-<script src="home-chat.js?v=20261201f"></script>
+<script src="script.js?v=20261201g"></script>
+<script src="weight-wave.js?v=20261201g"></script>
+<script src="fan-cards.js?v=20261201g"></script>
+<script src="focus-mode.js?v=20261201g"></script>
+<script src="compare.js?v=20261201g"></script>
+<script src="home-chat.js?v=20261201g"></script>
 </body>
 </html>

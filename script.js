@@ -141,7 +141,7 @@
   const bookFrom = new URLSearchParams(location.search).get('book');
   if (bookFrom) {
     history.replaceState(null, '', location.pathname + location.hash);
-    openBooking(bookFrom.slice(0, 40), $('[data-booking="header"]'));
+    openBooking(bookFrom.slice(0, 40), $('[data-booking]'));
   }
   dialog.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) closeBooking();
