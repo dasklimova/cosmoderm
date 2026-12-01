@@ -434,9 +434,9 @@ a { color: inherit; }
 /* ---------- Tablet ---------- */
 @media (max-width: 1279px) {
   .hero__inner { height: 780px; }
-  .hero__text { top: 280px; width: 560px; }
-  .hero .h1 { font-size: 56px; }
-  .hero-visual { transform: scale(.86); transform-origin: top right; }
+  .hero__text { top: 280px; width: 520px; }
+  .hero .h1 { font-size: 52px; }
+  .hero-visual { transform: scale(.8); transform-origin: top right; }
   .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 64px); margin: 0 auto; }
   .weekly { gap: 16px; }
   .before-after, .care-task, .question-form { width: 100%; max-width: 480px; }
@@ -445,7 +445,7 @@ a { color: inherit; }
   .cta { padding-left: 50%; }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .hero__inner { height: auto; display: flex; flex-direction: column; align-items: center; padding: 120px var(--page-margin) 0; }
   .hero__text { position: static; width: 100%; max-width: 640px; align-items: center; text-align: center; }
   .hero__actions { justify-content: center; }
@@ -457,6 +457,9 @@ a { color: inherit; }
   .hero .h1 { font-size: 52px; }
   .hero__glow-a { margin-left: -500px; }
   .hero__glow-b { margin-left: -180px; }
+}
+
+@media (max-width: 1023px) {
   :root { --page-margin: 32px; }
   .features-grid { grid-template-columns: 1fr; max-width: 648px; }
   .chat-thread { max-width: 640px; }
