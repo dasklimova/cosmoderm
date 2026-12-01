@@ -13,6 +13,7 @@
   --surface-accent: #eeefff;
   --surface-inverse: #1c1d27;
   --surface-overlay: rgba(28, 29, 39, 0.55);
+  --surface-hero-tint: #dfdcff;
   --accent: #5163ff;
   --accent-soft: rgba(81, 99, 255, 0.12);
   --success: #44b77b;
@@ -138,27 +139,17 @@ a { color: inherit; }
 .site-header--clear.is-scrolled { background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .site-header--clear + main { margin-top: -84px; }
 .hero { position: relative; isolation: isolate; }
-.hero__inner { position: relative; max-width: 1440px; height: 863px; margin: 0 auto; }
-.hero__glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-/* Blurred circles = the Figma ellipses. Edges fade out gradually, no hard lines. */
-.hero__glow span { position: absolute; border-radius: 50%; left: calc(50% - 720px); }
-.hero__glow-a {
-  margin-left: 269px; top: -154px; width: 805px; height: 805px;
-  background: linear-gradient(180deg, #ff7ac9 0%, rgba(255, 196, 110, 0.46) 100%);
-  filter: blur(110px);
-}
-.hero__glow-b {
-  margin-left: 515px; top: -202px; width: 589px; height: 589px;
-  background: linear-gradient(180deg, #f230b0 0%, rgba(245, 138, 38, 0) 100%);
-  filter: blur(80px);
-}
-.hero__text { position: absolute; left: 40px; top: 327px; z-index: 2; width: 671px; display: flex; flex-direction: column; align-items: flex-start; }
+.hero__inner { position: relative; max-width: 1440px; height: 974px; margin: 0 auto; }
+/* Soft lavender wash (Figma "Hero / Content" fill): white -> lavender -> white, under the header stays white */
+.hero__glow { position: absolute; inset: 84px 0 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--surface-default) 0%, var(--surface-hero-tint) 45%, var(--surface-default) 100%); }
+.hero__text { position: absolute; left: 40px; top: 254px; z-index: 2; width: 671px; display: flex; flex-direction: column; align-items: flex-start; }
 .hero__text .h1 { margin-top: 27px; }
 .hero__sub { margin-top: 27px; color: var(--text-primary); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
-.btn--lavender { background: #c9b8ff; color: var(--text-on-dark); }
-.btn--lavender:hover { background: #b9a4ff; }
-.hero-visual { position: absolute; right: 0; top: 83px; width: 831px; height: 865px; }
+.btn--accent { background: var(--accent); color: var(--text-on-dark); }
+.btn--accent:hover { background: #4354f0; }
+.hero-visual { position: absolute; right: 0; top: 83px; width: 761px; height: 800px; }
 /* Soft edges on every side (same radial alpha mask as in Figma) */
 .hero-visual__portrait {
   width: 100%; height: 100%; object-fit: cover;
@@ -167,7 +158,7 @@ a { color: inherit; }
 }
 
 .glass-phone {
-  position: absolute; left: 257px; top: 44px; width: 318px; height: 652px;
+  position: absolute; left: 222px; top: 74px; width: 318px; height: 652px;
   border: 3px solid var(--border-on-image); border-radius: 52px;
   background: rgba(255, 255, 255, 0.17);
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
@@ -190,8 +181,8 @@ a { color: inherit; }
 }
 .send-btn { width: 32px; height: 32px; border-radius: var(--radius-full); background: var(--accent); display: grid; place-items: center; }
 .hero-chip { position: absolute; z-index: 1; }
-.hero-chip--tone { left: 130px; top: 333px; }
-.hero-chip--photo { left: 434px; top: 463px; }
+.hero-chip--tone { left: 104px; top: 401px; }
+.hero-chip--photo { left: 426px; top: 498px; }
 
 @media (prefers-reduced-motion: reduce) {
   .glass-phone__scan { animation: none; }
@@ -433,8 +424,8 @@ a { color: inherit; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1279px) {
-  .hero__inner { height: 780px; }
-  .hero__text { top: 280px; width: 520px; }
+  .hero__inner { height: 880px; }
+  .hero__text { top: 230px; width: 520px; }
   .hero .h1 { font-size: 52px; }
   .hero-visual { transform: scale(.8); transform-origin: top right; }
   .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 64px); margin: 0 auto; }
@@ -453,10 +444,7 @@ a { color: inherit; }
   .glass-phone { left: calc(50% - 159px); }
   .hero-chip--tone { left: 4%; top: 300px; }
   .hero-chip--photo { left: auto; right: 4%; top: 430px; }
-  .hero__glow span { left: 50%; }
   .hero .h1 { font-size: 52px; }
-  .hero__glow-a { margin-left: -500px; }
-  .hero__glow-b { margin-left: -180px; }
 }
 
 @media (max-width: 1023px) {
@@ -492,14 +480,12 @@ a { color: inherit; }
   .hero__text .h1 { margin-top: 16px; max-width: 350px; font-size: 38px; }
   .hero__actions { gap: 8px; }
   .hero__actions .btn { padding-inline: 18px; font-size: 14px; }
-  .hero__glow { opacity: .8; }
+  .hero__glow { top: 64px; }
   .hero__sub { margin-top: 14px; max-width: 310px; }
   .hero__actions { margin-top: 20px; }
   .chip { font-size: 12px; padding: 8px 12px; }
   .chip img { width: 14px; height: 14px; }
   .hero-visual { max-width: 430px; height: 480px; margin-top: 10px; }
-  .hero__glow-a { width: 520px; height: 520px; margin-left: -300px; top: -40px; filter: blur(80px); }
-  .hero__glow-b { width: 380px; height: 380px; margin-left: -60px; top: -120px; filter: blur(60px); }
   .glass-phone { left: calc(50% - 100px); top: 30px; width: 200px; height: 410px; border-width: 2px; border-radius: 38px; padding-top: 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12); }
   .glass-phone__island { width: 60px; height: 20px; border-radius: 10px; }
   .glass-phone__title { margin-top: 32px; font-size: 22px; }
