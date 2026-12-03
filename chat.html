@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261201f">
-  <link rel="stylesheet" href="chat.css?v=20261201f">
+  <link rel="stylesheet" href="styles.css?v=20261203b">
+  <link rel="stylesheet" href="chat.css?v=20261203b">
 </head>
 <body class="chat-page">
 
@@ -19,7 +19,6 @@
     <button class="btn btn--m btn--secondary chat-new" type="button" data-new-chat aria-label="Новий чат" hidden>
       <img src="assets/icons/plus.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">Новий чат</span>
     </button>
-    <a class="btn btn--m btn--primary" href="index.html?book=chat">Записатися</a>
   </div>
 </header>
 
@@ -51,6 +50,11 @@
           <img src="assets/icons/camera.svg" width="20" height="20" alt="">
           <span>Фото</span>
         </label>
+        <a class="composer__link composer__link--outline" href="demo.html">
+          <img src="assets/icons/camera.svg" width="16" height="16" alt="">
+          <span class="d-only">Спробувати демо</span><span class="m-only">Демо</span>
+        </a>
+        <a class="composer__link" href="index.html?book=chat-composer">Записатися</a>
         <span class="composer__hint" aria-live="polite"></span>
         <button class="composer__send" type="submit" aria-label="Надіслати" disabled>
           <img src="assets/icons/arrow-up-white.svg" width="18" height="18" alt="">
@@ -84,7 +88,7 @@
   <p class="chat-disclaimer">AI-помічник може помилятися й не ставить діагноз. Якщо різко погіршилось - набряк, біль, утруднене дихання - телефонуйте 103.</p>
 </main>
 
-<script src="ai-config.js?v=20261201f"></script>
-<script src="chat.js?v=20261201f"></script>
+<script src="ai-config.js?v=20261203b"></script>
+<script src="chat.js?v=20261203b"></script>
 </body>
 </html>

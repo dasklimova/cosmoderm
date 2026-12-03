@@ -38,6 +38,16 @@
 }
 .composer__attach:hover { background: #ecebe9; }
 .composer__attach:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.composer__link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px;
+  border-radius: var(--radius-full); background: var(--surface-muted); color: var(--text-primary);
+  font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background .2s ease;
+}
+.composer__link:hover { background: #ecebe9; }
+.composer__link--outline { background: var(--surface-default); box-shadow: 0 0 0 1px var(--border-subtle), 0 2px 8px rgba(17, 17, 26, .06); }
+.composer__link--outline:hover { background: var(--surface-muted); }
+.composer__attach, .composer__link { flex-shrink: 0; }
+.composer__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .composer__hint { flex: 1; font-size: 13px; color: var(--text-tertiary); min-width: 0; }
 .composer__hint.is-error { color: var(--text-attention); }
 .composer__send {
@@ -171,6 +181,8 @@
   .composer__text { font-size: 16px; min-height: 44px; } /* 16px keeps iOS from zooming in */
   .composer__attach span { display: none; }
   .composer__attach { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .composer__bar { gap: 8px; }
+  .composer__link { min-height: 44px; padding: 0 14px; }
   .suggestions { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: 0 calc(-1 * var(--page-margin)); padding: 0 var(--page-margin) 2px; scrollbar-width: none; }
   .suggestions::-webkit-scrollbar { display: none; }
   .suggestion { flex-shrink: 0; min-height: 44px; font-size: 13px; }
@@ -191,3 +203,13 @@
 /* Elements with display set in CSS still have to obey the hidden attribute. */
 [hidden] { display: none !important; }
 .avatar--spacer { visibility: hidden; }
+
+/* ---------- Phones up to 399px: keep Photo, Demo, Book and Send on one row ---------- */
+@media (max-width: 399px) {
+  .composer { padding-right: 8px; padding-left: 12px; }
+  .composer__bar { gap: 6px; }
+  .composer__link { padding: 0 10px; font-size: 13px; }
+  .composer__link--outline img { display: none; }
+  .composer__hint:empty { display: none; }
+  .composer__send { margin-left: auto; }
+}
