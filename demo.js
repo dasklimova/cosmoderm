@@ -1,7 +1,9 @@
 // CosmoDerm demo - "Фото тижня" prototype.
 // Screens (hash routes): #patients → #home → #tips → #check → #result → #ask
 // Real: photo upload, light/sharpness check, compare slider, care-plan checkboxes, routing.
-// Mocked (demo-data.js): patients, "saving", doctor's replies. State lives in memory only.
+// Mocked (demo-data.js): patients, doctor's replies.
+// Progress is saved through window.CD_STORE (firebase.js): Firestore when configured, else this browser.
+// It survives a reload; own photos and typed text never leave the browser.
 (() => {
   const D = window.COSMODERM_DEMO;
   const app = document.getElementById('app');
@@ -15,10 +17,49 @@
 
   document.querySelector('.demo-banner__text').textContent = D.disclaimer;
 
-  /* ---------------- State (memory only, reset on reload) ---------------- */
-  const fresh = () => ({ patient: null, photo: null, saved: false, plan: {}, thread: [] });
+  /* ---------------- State (saved via CD_STORE, restored on reload) ---------------- */
+  const store = window.CD_STORE || null;
+  const fresh = () => ({ patient: null, photo: null, saved: false, plan: {}, thread: [], asked: [], texts: {} });
   let S = fresh();
   const P = () => D.patients.find((p) => p.id === S.patient);
+
+  const persist = () => {
+    if (!store) return;
+    const p = P();
+    const q = S.photo && S.photo.q;
+    store.save({
+      patient: S.patient,
+      plan: p ? p.carePlan.map((_, i) => !!S.plan[i]) : [],
+      saved: S.saved,
+      photo: S.photo ? (S.photo.own ? 'own' : 'demo') : 'none',
+      check: q ? { light: q.light, sharp: q.sharp } : {},
+      asked: S.asked,
+    }, { ownPhoto: S.photo && S.photo.own ? S.photo.src : null, texts: S.texts });
+  };
+
+  const threadFor = (p, i) => [
+    { who: 'me', text: S.texts[i] || p.questions[i].text, photo: null },
+    { who: 'sent' },
+    { who: 'doctor', text: p.questions[i].reply, note: `${D.doctor.replyNote}.` },
+  ];
+
+  const restore = (data) => {
+    const p = data && D.patients.find((x) => x.id === data.patient);
+    if (!p) return;
+    const extras = data.extras || {};
+    S = fresh();
+    S.patient = p.id;
+    (data.plan || []).forEach((v, i) => { if (v && p.carePlan[i]) S.plan[i] = true; });
+    if (data.photo === 'demo') S.photo = { src: p.now, own: false };
+    else if (data.photo === 'own' && extras.ownPhoto) S.photo = { src: extras.ownPhoto, own: true };
+    if (S.photo && data.check && data.check.light) {
+      S.photo.q = { light: data.check.light, sharp: data.check.sharp, ok: data.check.light === 'good' && data.check.sharp === 'good' };
+    }
+    S.saved = !!(data.saved && S.photo && S.photo.q);
+    S.texts = extras.texts || {};
+    S.asked = (data.asked || []).filter((i) => Number.isInteger(i) && p.questions[i]);
+    S.thread = S.asked.flatMap((i) => threadFor(p, i));
+  };
 
   /* ---------------- Routing ---------------- */
   const go = (screen) => { if (location.hash === `#${screen}`) route(); else location.hash = screen; };
@@ -35,7 +76,7 @@
     track('demo_screen', { screen: s, patient: S.patient });
   };
   window.addEventListener('hashchange', route);
-  document.querySelector('[data-restart]').addEventListener('click', () => { S = fresh(); track('demo_restart'); go('patients'); });
+  document.querySelector('[data-restart]').addEventListener('click', () => { S = fresh(); if (store) store.clear(); track('demo_restart'); go('patients'); });
   app.addEventListener('click', (e) => {
     const a = e.target.closest('[data-go]');
     if (a) { e.preventDefault(); go(a.dataset.go); }
@@ -99,6 +140,7 @@
   const bindPlan = (p) => {
     $$('[data-plan]').forEach((cb) => cb.addEventListener('change', () => {
       S.plan[cb.dataset.plan] = cb.checked;
+      persist();
       $('[data-plan-count]').textContent = `${p.carePlan.filter((_, i) => S.plan[i]).length} з ${p.carePlan.length}`;
       track('demo_plan_toggle', { item: Number(cb.dataset.plan), checked: cb.checked });
     }));
@@ -130,6 +172,7 @@
       </section>`;
     $$('[data-patient]').forEach((b) => b.addEventListener('click', () => {
       S = fresh(); S.patient = b.dataset.patient;
+      persist();
       track('demo_patient', { patient: S.patient });
       go('home');
     }));
@@ -227,6 +270,7 @@
     const setError = (t) => { hint.textContent = t; hint.classList.add('is-error'); };
     $('[data-use-demo]').addEventListener('click', () => {
       S.photo = { src: p.now, own: false }; S.saved = false;
+      persist();
       track('demo_photo', { source: 'demo' });
       go('check');
     });
@@ -239,6 +283,7 @@
       try {
         const img = await loadImage(url);
         S.photo = { src: drawTo(img, 1280).toDataURL('image/jpeg', 0.86), own: true }; S.saved = false;
+        persist();
         track('demo_photo', { source: 'upload' });
         go('check');
       } catch {
@@ -276,6 +321,7 @@
     if (S.photo !== photo || !$('.demo-check__result')) return;
     $('.demo-check__photo').classList.remove('is-scanning');
     photo.q = q;
+    persist();
     const row = (ok, label, text) => `<li class="${ok ? 'is-ok' : 'is-warn'}"><span class="tag ${ok ? 'tag--success-soft' : 'tag--attention-soft'}">${label}</span>${esc(text)}</li>`;
     const box = $('.demo-check__result');
     box.innerHTML = `
@@ -292,7 +338,7 @@
       </div>`;
     box.hidden = false;
     track('demo_check', { light: q.light, sharp: q.sharp });
-    $('[data-save]').addEventListener('click', () => { S.saved = true; track('demo_saved', { own: photo.own }); go('result'); });
+    $('[data-save]').addEventListener('click', () => { S.saved = true; persist(); track('demo_saved', { own: photo.own }); go('result'); });
   };
 
   // 5. Result: compare first photo with this week's
@@ -396,6 +442,7 @@
       if (!msg) return;
       const qq = p.questions[topic()];
       const attach = $('[data-attach]').checked && S.saved;
+      const idx = topic();
       form.hidden = true;
       S.thread.push({ who: 'me', text: msg, photo: attach ? S.photo.src : null });
       S.thread.push({ who: 'sent' });
@@ -406,15 +453,19 @@
       S.thread = S.thread.filter((m) => m.who !== 'typing');
       const note = D.doctor.replyNote + (S.photo && S.photo.own && attach ? '. Вона написана для фото демо-пацієнта, а не для вашого.' : '.');
       S.thread.push({ who: 'doctor', text: qq.reply, note });
+      S.asked = [...S.asked.filter((i) => i !== idx), idx].slice(-10);
+      S.texts = { ...S.texts, [idx]: msg };
+      persist();
       if (!app.contains(list)) return; // left the screen meanwhile: the reply is saved for later
       drawThread();
       $('.demo-after').hidden = false;
       track('demo_reply', { topic: qq.topic });
     });
     $('[data-again]').addEventListener('click', () => {
-      S.thread = [];
-      screens.ask();
-      $('#ask-text').focus();
+      form.hidden = false;
+      $('.demo-after').hidden = true;
+      fill();
+      text.focus();
     });
   };
 
@@ -446,5 +497,17 @@
     render();
   }
 
-  route();
+  /* ---------------- Start: restore saved progress, then show the screen ---------------- */
+  const banner = document.querySelector('[data-sync]');
+  const showSync = () => {
+    if (!banner || !store) return;
+    banner.textContent = store.mode === 'cloud' ? 'Прогрес зберігається в хмарі (Firebase)' : 'Прогрес зберігається в цьому браузері';
+    banner.hidden = false;
+  };
+  if (!store) { route(); return; }
+  app.innerHTML = '<p class="demo-loading">Завантажуємо ваш прогрес…</p>';
+  Promise.race([store.load(), wait(9000).then(() => null)])
+    .then(restore)
+    .catch(() => {})
+    .finally(() => { showSync(); route(); });
 })();

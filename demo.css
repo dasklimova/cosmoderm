@@ -11,6 +11,8 @@
   font-size: 13px; line-height: 1.45; color: var(--text-secondary);
 }
 .demo-banner .tag { flex-shrink: 0; }
+.demo-banner__sync { margin-left: auto; white-space: nowrap; }
+.demo-loading { padding: 64px 0; text-align: center; color: var(--text-tertiary); }
 
 .demo-main { padding: 24px var(--page-margin) 96px; }
 .demo-app { width: min(760px, 100%); margin: 0 auto; }
@@ -146,6 +148,8 @@
 @media (max-width: 767px) {
   .demo-main { padding: 16px var(--page-margin) 72px; }
   .demo-banner { font-size: 12px; padding: 10px 12px; border-radius: 14px; }
+  .demo-banner { flex-wrap: wrap; }
+  .demo-banner__sync { margin-left: 0; white-space: normal; }
   .demo-screen { gap: 16px; }
   .demo-sub { font-size: 15px; }
   .demo-card { padding: 18px; border-radius: 20px; }

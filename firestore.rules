@@ -1,0 +1,90 @@
+rules_version = '2';
+
+// CosmoDerm - Firestore security rules.
+// Paste into Firebase console → Firestore Database → Rules → Publish.
+//
+// Who can do what:
+// - Every visitor signs in anonymously (no name, no email) and gets their own uid.
+// - AI skin diary (chat.html): users/{uid}/diary/{entry}. The owner can add and read
+//   their own entries. Entries are append-only (no edit, no delete from the site), like a medical diary.
+//   Photos are never stored - only how many were sent and their light/sharpness check.
+// - Booking requests (index.html form): bookings/{id}. Anyone signed in (anonymously) can
+//   CREATE one request with checked fields and consent = true. Nobody can read, edit or delete
+//   them from the site - only the clinic in the Firebase console (admin access).
+// - "Фото тижня" demo: users/{uid}/demo/state - choices only, no photos, no free text.
+// - Only a fixed set of fields with checked types and sizes is accepted.
+// - Everything else in the database is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validCheck(c) {
+      return c is map
+        && c.keys().hasOnly(['light', 'sharp'])
+        && (!('light' in c) || c.light in ['good', 'dark', 'bright'])
+        && (!('sharp' in c) || c.sharp in ['good', 'blurry']);
+    }
+
+    function validState(d) {
+      return d.keys().hasOnly(['patient', 'plan', 'saved', 'photo', 'check', 'asked', 'updatedAt'])
+        && d.keys().hasAll(['patient', 'plan', 'saved', 'photo', 'check', 'asked', 'updatedAt'])
+        && (d.patient == null || d.patient in ['olena', 'iryna', 'marko', 'andrii'])
+        && d.plan is list && d.plan.size() <= 8
+        && d.saved is bool
+        && d.photo in ['none', 'demo', 'own']
+        && validCheck(d.check)
+        && d.asked is list && d.asked.size() <= 10
+        && d.updatedAt == request.time;
+    }
+
+    function validEntry(d) {
+      return d.keys().hasOnly(['chatId', 'role', 'text', 'photos', 'quality', 'triage', 'mode', 'createdAt'])
+        && d.keys().hasAll(['chatId', 'role', 'text', 'photos', 'quality', 'triage', 'mode', 'createdAt'])
+        && d.chatId is string && d.chatId.size() <= 40
+        && d.role in ['user', 'assistant']
+        && d.text is string && d.text.size() <= 4000
+        && d.photos is int && d.photos >= 0 && d.photos <= 4
+        && validCheck(d.quality)
+        && d.triage in ['none', 'routine', 'urgent']
+        && d.mode in ['demo', 'ai']
+        && d.createdAt == request.time;
+    }
+
+    function validBooking(d) {
+      return d.keys().hasOnly(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'createdAt'])
+        && d.keys().hasAll(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'createdAt'])
+        && d.uid == request.auth.uid
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
+        && d.phone is string && d.phone.matches('^[+]380 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}$')
+        && d.reason in ['Акне', 'Розацеа', 'Пігментація', 'Інше']
+        && d.time in ['Зранку', 'Вдень', 'Ввечері']
+        && d.source is string && d.source.size() <= 40
+        && d.chatId is string && d.chatId.size() <= 40
+        && d.consent == true
+        && d.createdAt == request.time;
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if request.auth != null && validBooking(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    match /users/{uid}/diary/{entryId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validEntry(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /users/{uid}/demo/state {
+      allow read, delete: if signedInAs(uid);
+      allow create, update: if signedInAs(uid) && validState(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

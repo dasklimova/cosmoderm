@@ -103,6 +103,7 @@
 .action-card__text { padding: 0 8px; color: var(--text-secondary); }
 .action-card__text b { font-weight: 600; color: var(--text-primary); }
 
+.chat-sync { display: block; margin-top: 4px; }
 .chat-disclaimer { margin-top: auto; padding-top: 28px; text-align: center; font-size: 12px; line-height: 1.5; color: var(--text-tertiary); }
 
 /* ---------- Conversation state ---------- */

@@ -68,6 +68,8 @@
   const formError = $('#form-error');
   let lastTrigger = null;
   let lastScroll = 0;
+  let bookingSource = '';
+  const chatIdFromDiary = () => { try { return localStorage.getItem('cosmoderm-chat-id') || ''; } catch { return ''; } };
 
   const phoneDigits = () => phoneInput.value.replace(/\D/g, '').replace(/^380/, '');
   const validName = () => nameInput.value.trim().length >= 2;
@@ -118,6 +120,7 @@
   const openBooking = (source, trigger) => {
     lastTrigger = trigger || null;
     lastScroll = window.scrollY;
+    bookingSource = String(source || '');
     resetDialog();
     dialog.showModal();
     document.body.style.overflow = 'hidden';
@@ -171,9 +174,17 @@
     submitBtn.insertAdjacentHTML('afterbegin', '<span class="spinner" aria-hidden="true"></span>');
 
     try {
-      // Demo: no backend yet. Replace with a real request to the clinic's CRM.
-      await new Promise((r) => setTimeout(r, 900));
       if (!navigator.onLine) throw new Error('offline');
+      // Firestore (firebase.js) when configured; otherwise a demo delay without a backend.
+      // A request from the AI diary carries its chatId, so the clinic sees the conversation behind it.
+      const store = window.CD_STORE;
+      const where = store
+        ? await store.booking.add({
+          name: data.name, phone: phoneInput.value, reason: data.reason, time: data.time,
+          source: bookingSource, chatId: bookingSource.startsWith('chat') ? chatIdFromDiary() : '', consent: consent.checked,
+        })
+        : 'local';
+      if (where === 'local') await new Promise((r) => setTimeout(r, 900));
 
       $('[data-sum="name"]').textContent = data.name.trim();
       $('[data-sum="phone"]').textContent = phoneInput.value;
@@ -182,7 +193,7 @@
       form.hidden = true;
       success.hidden = false;
       $('#success-title').focus();
-      track('booking_success');
+      track('booking_success', { source: bookingSource });
     } catch (err) {
       formError.hidden = false;
       submitLabel.textContent = 'Надіслати заявку';

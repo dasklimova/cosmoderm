@@ -3,7 +3,10 @@
 //  • демо - відповіді з підготовлених сценаріїв прямо в браузері (за замовчуванням);
 //  • справжній AI - якщо в ai-config.js вказано endpoint сервера з папки worker/ (Claude).
 // Фото стискаються в браузері, для кожного рахується якість (освітлення, чіткість).
-// Розмова зберігається в localStorage цього браузера, «Новий чат» її очищає.
+// Розмова на екрані зберігається в localStorage цього браузера, «Новий чат» її очищає.
+// AI-щоденник: кожне повідомлення додається в Firestore через window.CD_STORE (firebase.js) -
+// текст, кількість фото та їх якість, терміновість. Самі фото в хмару не йдуть.
+// «Новий чат» не стирає щоденник: записи лишаються для лікарки.
 // Правило продукту: AI ніколи не ставить діагноз - рішення ухвалює лікарка.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -20,6 +23,8 @@
 
   const ENDPOINT = (window.COSMODERM_AI && window.COSMODERM_AI.endpoint || '').replace(/\/$/, '');
   const STORE_KEY = 'cosmoderm-chat-v1';
+  const CHAT_ID_KEY = 'cosmoderm-chat-id';
+  const store = window.CD_STORE || null;
   const MAX_PHOTOS = 4;
   const MAX_BYTES = 15 * 1024 * 1024;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,6 +46,21 @@
       try { localStorage.setItem(STORE_KEY, JSON.stringify(messages)); } catch { /* not critical */ }
     }
   };
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  let chatId = (() => { try { return localStorage.getItem(CHAT_ID_KEY); } catch { return null; } })() || newId();
+  const keepChatId = () => { try { localStorage.setItem(CHAT_ID_KEY, chatId); } catch { /* not critical */ } };
+  keepChatId();
+
+  // Diary entry for Firestore: no photos, only their count and light/sharpness.
+  const qualityTags = (photos) => {
+    const checks = photos.map((p) => p.check).filter(Boolean);
+    if (!checks.length) return {};
+    const worstB = checks.reduce((a, c) => (Math.abs(c.brightness - 128) > Math.abs(a.brightness - 128) ? c : a));
+    const minSharp = Math.min(...checks.map((c) => c.sharpness));
+    return { light: worstB.brightness < 70 ? 'dark' : worstB.brightness > 205 ? 'bright' : 'good', sharp: minSharp < 40 ? 'blurry' : 'good' };
+  };
+  const toDiary = (entry) => { if (store) store.diary.add({ chatId, mode: ENDPOINT ? 'ai' : 'demo', ...entry }); };
+
   const load = () => {
     try { messages = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { messages = []; }
     if (!Array.isArray(messages)) messages = [];
@@ -268,7 +288,7 @@
     const text = ok
       ? `Фото збережено в щоденник. Якість хороша - лікарка зможе порівняти з попередніми тижнями.\n${NO_DIAGNOSIS} Я передала фото їй, відповідь буде в робочий час.`
       : `Фото збережено, але ${!light[1] ? 'освітлення варто покращити' : 'кадр трохи розмитий'} - так лікарці складніше порівняти тижні.\n- Станьте обличчям до вікна, без спалаху.\n- Тримайте телефон нерухомо й торкніться екрана, щоб сфокусувати.\nЯ все одно передала фото лікарці. ${NO_DIAGNOSIS}`;
-    return { text, tag: '✦ Фото тижня', card: { type: 'photo-check', rows }, after: SENT_CARD(photos[0].thumb), replies: ok ? ['Що з доглядом сьогодні?'] : ['Як зробити фото?'] };
+    return { text, tag: '✦ Фото тижня', card: { type: 'photo-check', rows }, after: SENT_CARD(photos[0].thumb), replies: ok ? ['Що з доглядом сьогодні?', 'Записатися на консультацію'] : ['Як зробити фото?', 'Записатися на консультацію'] };
   };
 
   const demoReply = (text, photos) => {
@@ -322,6 +342,7 @@
     setHint('');
     updateSend();
     render(); save(); scrollToEnd();
+    toDiary({ role: 'user', text, photos: photos.length, quality: qualityTags(photos), triage: RULES[0].re.test(text) ? 'urgent' : 'none' });
     track('ai_chat_send', { photos: photos.length, mode: ENDPOINT ? 'ai' : 'demo' });
 
     const hide = showTyping();
@@ -341,6 +362,13 @@
     const { after, ...first } = reply;
     messages.push({ role: 'assistant', ...first, replies: after ? undefined : first.replies });
     if (after) messages.push({ role: 'assistant', text: '', card: after, replies: first.replies });
+    const cardTitle = (first.card && first.card.type !== 'photo-check' && first.card.title) || (after && after.title);
+    toDiary({
+      role: 'assistant',
+      text: [first.text, cardTitle && `[${cardTitle}]`].filter(Boolean).join('\n'),
+      triage: first.card?.type === 'urgent' ? 'urgent' : (after || first.card?.type === 'routine') ? 'routine' : 'none',
+      mode: ENDPOINT && !first.note ? 'ai' : 'demo',
+    });
     busy = false;
     updateSend();
     render(); save(); scrollToEnd();
@@ -384,6 +412,7 @@
   newChatBtn.addEventListener('click', () => {
     messages = []; pending = []; busy = false;
     try { localStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+    chatId = newId(); keepChatId(); // the diary in Firestore stays; a new chat gets a new id
     renderPreviews(); render(); updateSend();
     window.scrollTo({ top: 0 });
     input.focus();
@@ -403,4 +432,13 @@
   if (q) { input.value = q.slice(0, 2000); autosize(); }
   updateSend();
   if (messages.length) scrollToEnd();
+
+  // Where the diary is saved - shown under the chat.
+  const sync = $('[data-sync]');
+  if (store && sync) store.ready().then((mode) => {
+    sync.textContent = mode === 'cloud'
+      ? 'Щоденник зберігається в хмарі (Firebase) для вашої лікарки. Фото лишаються на вашому пристрої. Не пишіть ім’я, телефон чи адресу.'
+      : 'Щоденник зараз зберігається лише в цьому браузері.';
+    sync.hidden = false;
+  });
 })();
