@@ -127,6 +127,20 @@
     // Desktop: focus first field. Mobile: no autofocus so the keyboard doesn't cover the sheet.
     if (!isMobile()) nameInput.focus(); else $('.icon-btn', dialog).focus();
     track('booking_open', { source });
+    prefillFromProfile();
+  };
+
+  // Name and phone from «Мій щоденник» (Firestore profile), only into empty fields.
+  const prefillFromProfile = async () => {
+    const store = window.CD_STORE;
+    if (!store || !window.COSMODERM_FIREBASE) return;
+    try {
+      const p = await store.profile.get();
+      if (!p || !dialog.open || form.hidden) return;
+      if (p.name && !nameInput.value) nameInput.value = p.name;
+      if (p.phone && (!phoneInput.value || phoneInput.value.trim() === '+380')) phoneInput.value = p.phone;
+      updateSubmit();
+    } catch { /* no profile yet - the form stays empty */ }
   };
 
   const closeBooking = () => {
@@ -185,6 +199,8 @@
         })
         : 'local';
       if (where === 'local') await new Promise((r) => setTimeout(r, 900));
+      // Keep the latest contact in the profile, so the next form is filled in.
+      else store.profile.save({ name: data.name, phone: phoneInput.value }).catch(() => {});
 
       $('[data-sum="name"]').textContent = data.name.trim();
       $('[data-sum="phone"]').textContent = phoneInput.value;

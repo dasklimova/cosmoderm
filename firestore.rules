@@ -4,13 +4,18 @@ rules_version = '2';
 // Paste into Firebase console → Firestore Database → Rules → Publish.
 //
 // Who can do what:
-// - Every visitor signs in anonymously (no name, no email) and gets their own uid.
-// - AI skin diary (chat.html): users/{uid}/diary/{entry}. The owner can add and read
-//   their own entries. Entries are append-only (no edit, no delete from the site), like a medical diary.
-//   Photos are never stored - only how many were sent and their light/sharpness check.
-// - Booking requests (index.html form): bookings/{id}. Anyone signed in (anonymously) can
-//   CREATE one request with checked fields and consent = true. Nobody can read, edit or delete
-//   them from the site - only the clinic in the Firebase console (admin access).
+// - Every visitor starts signed in anonymously; «Увійти з Google» links the same account
+//   (same uid) to Google. Rules below are the same for both - only the owner sees their data.
+// - Profile users/{uid}: the owner reads, creates and updates it. Email can only be the one
+//   from the sign-in account; phone is empty or +380 XX XXX XX XX.
+// - Conversations users/{uid}/chats/{chatId}: the owner reads, creates and updates them
+//   (last message, count, urgent). startedAt and title never change after creation.
+// - AI skin diary users/{uid}/diary/{entry}: the owner adds and reads entries. Append-only
+//   (no edit, no delete from the site), like a medical diary. Photos are never stored -
+//   only how many were sent and their light/sharpness check.
+// - Booking requests bookings/{id}: anyone signed in can CREATE a request with checked fields,
+//   consent = true and status 'new'. The patient can READ only their own requests (to see the
+//   status). Only the clinic changes status or deletes, in the Firebase console.
 // - "Фото тижня" demo: users/{uid}/demo/state - choices only, no photos, no free text.
 // - Only a fixed set of fields with checked types and sizes is accepted.
 // - Everything else in the database is closed.
@@ -53,23 +58,69 @@ service cloud.firestore {
         && d.createdAt == request.time;
     }
 
+    function validPhone(p) {
+      return p is string && p.matches('^[+]380 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}$');
+    }
+
+    function validProfile(d) {
+      return d.keys().hasOnly(['name', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'email', 'phone', 'createdAt', 'updatedAt'])
+        && d.name is string && d.name.size() <= 80
+        && d.email == request.auth.token.get('email', '')
+        && (d.phone == '' || validPhone(d.phone))
+        && d.updatedAt == request.time;
+    }
+
+    function validChat(d) {
+      return d.keys().hasOnly(['title', 'lastText', 'messageCount', 'urgent', 'startedAt', 'lastMessageAt'])
+        && d.keys().hasAll(['title', 'lastText', 'messageCount', 'urgent', 'startedAt', 'lastMessageAt'])
+        && d.title is string && d.title.size() <= 80
+        && d.lastText is string && d.lastText.size() <= 200
+        && d.messageCount is int && d.messageCount >= 1 && d.messageCount <= 10000
+        && d.urgent is bool
+        && d.lastMessageAt == request.time;
+    }
+
     function validBooking(d) {
-      return d.keys().hasOnly(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'createdAt'])
-        && d.keys().hasAll(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'createdAt'])
+      return d.keys().hasOnly(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'status', 'createdAt'])
+        && d.keys().hasAll(['uid', 'name', 'phone', 'reason', 'time', 'source', 'chatId', 'consent', 'status', 'createdAt'])
         && d.uid == request.auth.uid
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
-        && d.phone is string && d.phone.matches('^[+]380 [0-9]{2} [0-9]{3} [0-9]{2} [0-9]{2}$')
+        && validPhone(d.phone)
         && d.reason in ['Акне', 'Розацеа', 'Пігментація', 'Інше']
         && d.time in ['Зранку', 'Вдень', 'Ввечері']
         && d.source is string && d.source.size() <= 40
         && d.chatId is string && d.chatId.size() <= 40
         && d.consent == true
+        && d.status == 'new'
         && d.createdAt == request.time;
     }
 
     match /bookings/{bookingId} {
       allow create: if request.auth != null && validBooking(request.resource.data);
-      allow read, update, delete: if false;
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if signedInAs(uid) && validProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /users/{uid}/chats/{chatId} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid) && validChat(request.resource.data)
+        && request.resource.data.startedAt == request.time
+        && request.resource.data.messageCount == 1;
+      allow update: if signedInAs(uid) && validChat(request.resource.data)
+        && request.resource.data.startedAt == resource.data.startedAt
+        && request.resource.data.title == resource.data.title
+        && request.resource.data.messageCount == resource.data.messageCount + 1;
+      allow delete: if false;
     }
 
     match /users/{uid}/diary/{entryId} {

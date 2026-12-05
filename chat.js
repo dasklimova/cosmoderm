@@ -7,6 +7,9 @@
 // AI-щоденник: кожне повідомлення додається в Firestore через window.CD_STORE (firebase.js) -
 // текст, кількість фото та їх якість, терміновість. Самі фото в хмару не йдуть.
 // «Новий чат» не стирає щоденник: записи лишаються для лікарки.
+// Розмова: users/{uid}/chats/{chatId} оновлюється після кожної відповіді (останнє питання,
+// кількість, терміновість) - список розмов видно в «Мій щоденник» (account.html).
+// chat.html?chat=ID відкриває розмову з хмари - на будь-якому пристрої після входу з Google.
 // Правило продукту: AI ніколи не ставить діагноз - рішення ухвалює лікарка.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -369,6 +372,7 @@
       triage: first.card?.type === 'urgent' ? 'urgent' : (after || first.card?.type === 'routine') ? 'routine' : 'none',
       mode: ENDPOINT && !first.note ? 'ai' : 'demo',
     });
+    if (store) store.chats.touch(chatId, { text: text || `Фото шкіри (${photos.length})`, urgent: first.card?.type === 'urgent' || RULES[0].re.test(text) });
     busy = false;
     updateSend();
     render(); save(); scrollToEnd();
@@ -433,12 +437,46 @@
   updateSend();
   if (messages.length) scrollToEnd();
 
-  // Where the diary is saved - shown under the chat.
+  // Where the diary is saved - shown under the chat; depends on sign-in.
   const sync = $('[data-sync]');
-  if (store && sync) store.ready().then((mode) => {
-    sync.textContent = mode === 'cloud'
-      ? 'Щоденник зберігається в хмарі (Firebase) для вашої лікарки. Фото лишаються на вашому пристрої. Не пишіть ім’я, телефон чи адресу.'
-      : 'Щоденник зараз зберігається лише в цьому браузері.';
+  const paintSync = (u) => {
+    if (!sync || !store) return;
+    sync.textContent = !u || store.mode !== 'cloud'
+      ? 'Щоденник зараз зберігається лише в цьому браузері.'
+      : u.isAnonymous
+        ? 'Щоденник зберігається в хмарі (Firebase), але лише на цьому пристрої. Увійдіть з Google, щоб відкрити його з будь-якого телефона. Фото лишаються на вашому пристрої.'
+        : `Щоденник збережено у вашому акаунті ${u.email}. Фото лишаються на вашому пристрої. Не пишіть адресу чи паспортні дані.`;
     sync.hidden = false;
-  });
+  };
+  window.addEventListener('cd:user', (e) => paintSync(e.detail));
+
+  // chat.html?chat=ID - reopen a conversation from the cloud diary («Мій щоденник»).
+  const openId = new URLSearchParams(location.search).get('chat');
+  if (store && openId) {
+    store.ready().then(async (mode) => {
+      if (mode !== 'cloud') return;
+      try {
+        const entries = await store.diary.listChat(openId);
+        if (!entries.length) return;
+        chatId = openId.slice(0, 40); keepChatId();
+        messages = entries.map((e) => {
+          if (e.role === 'user') {
+            const note = e.photos ? `${e.photos} фото - лишились на пристрої, з якого їх надсилали` : undefined;
+            return { role: 'user', text: e.text || '', photos: [], ...(note ? { note } : {}) };
+          }
+          const lines = String(e.text || '').split('\n');
+          const last = lines[lines.length - 1];
+          const cardTitle = /^\[.+\]$/.test(last) ? last.slice(1, -1) : '';
+          const text = (cardTitle ? lines.slice(0, -1) : lines).join('\n');
+          const card = e.triage === 'urgent'
+            ? { type: 'urgent', title: 'Позначено: терміново', sub: 'Лікарка побачить першочергово', tag: 'Терміново' }
+            : cardTitle ? { type: 'routine', title: cardTitle, sub: 'Збережено в щоденнику', tag: 'Передано' } : undefined;
+          return { role: 'assistant', text, tag: '✦ AI-помічник', ...(card ? { card } : {}) };
+        });
+        save(); render(); scrollToEnd();
+        track('ai_chat_open', { from: 'diary' });
+      } catch (err) { console.warn('[CosmoDerm] Не вдалося відкрити розмову', err && (err.code || err.message)); }
+      finally { history.replaceState(null, '', location.pathname); }
+    });
+  }
 })();

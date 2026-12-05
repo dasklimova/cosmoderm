@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мій щоденник - CosmoDerm</title>
+  <meta name="description" content="Ваш AI-щоденник шкіри в CosmoDerm: профіль, розмови з AI-помічником і заявки на консультацію.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261205b">
+  <link rel="stylesheet" href="account.css?v=20261205b">
+</head>
+<body class="account-page">
+
+<header class="site-header" id="top">
+  <a class="logo" href="index.html" aria-label="CosmoDerm - на головну">CosmoDerm</a>
+  <div class="header-actions">
+    <a class="btn btn--m btn--accent header-icon-btn" href="chat.html" aria-label="AI-щоденник">
+      <img src="assets/icons/sparkle-white.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">AI-щоденник</span>
+    </a>
+    <button class="btn btn--m btn--secondary btn--google" type="button" data-sign-in="account-header" hidden>
+      <img src="assets/icons/google.svg" width="16" height="16" alt=""><span class="btn--google__label">Увійти</span>
+    </button>
+    <span class="avatar-link" data-avatar hidden></span>
+  </div>
+</header>
+
+<main class="account-main">
+  <section class="account-intro" aria-labelledby="account-title">
+    <span class="chip chip--floating"><img src="assets/icons/book.svg" width="16" height="16" alt="">Мій щоденник</span>
+    <h1 class="h3" id="account-title">Ваш щоденник шкіри</h1>
+    <p class="account-sub">Розмови з AI-помічником, ваші дані для зв’язку та заявки на консультацію - в одному місці.</p>
+  </section>
+
+  <p class="account-state" data-state>Завантажуємо щоденник…</p>
+
+  <div class="account-grid" data-content hidden>
+    <!-- Акаунт: вхід / хто увійшов -->
+    <section class="account-card account-card--who" aria-labelledby="who-title">
+      <h2 class="h5" id="who-title">Акаунт</h2>
+      <div data-who-anon hidden>
+        <p>Зараз ви користуєтесь щоденником без входу - записи бачить лише цей пристрій. Увійдіть з Google, і все, що ви вже написали, лишиться з вами на будь-якому телефоні.</p>
+        <button class="btn btn--m btn--secondary btn--google" type="button" data-sign-in="account-card">
+          <img src="assets/icons/google.svg" width="16" height="16" alt="">Увійти з Google
+        </button>
+      </div>
+      <div class="account-who" data-who-user hidden>
+        <span class="avatar-link avatar-link--l" data-who-avatar aria-hidden="true"></span>
+        <div class="account-who__text">
+          <p class="account-who__name" data-who-name></p>
+          <p class="account-who__email" data-who-email></p>
+        </div>
+        <button class="btn btn--s btn--secondary" type="button" data-sign-out>Вийти</button>
+      </div>
+    </section>
+
+    <!-- Профіль: читання й оновлення -->
+    <section class="account-card" aria-labelledby="profile-title">
+      <h2 class="h5" id="profile-title">Дані для зв’язку</h2>
+      <p class="account-hint">Підставляються у форму запису, щоб не вводити їх щоразу.</p>
+      <form class="account-form" data-profile novalidate>
+        <div class="field" id="field-p-name">
+          <label class="field__label" for="p-name">Ім’я</label>
+          <input class="field__input" id="p-name" name="name" type="text" autocomplete="given-name" maxlength="80" placeholder="Як до вас звертатися">
+        </div>
+        <div class="field" id="field-p-phone">
+          <label class="field__label" for="p-phone">Телефон</label>
+          <input class="field__input" id="p-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" aria-describedby="p-phone-error">
+          <p class="field__error" id="p-phone-error">Перевірте номер: потрібно 9 цифр після +380</p>
+        </div>
+        <div class="field" data-email-field hidden>
+          <label class="field__label" for="p-email">Email</label>
+          <input class="field__input" id="p-email" type="email" readonly>
+        </div>
+        <div class="account-form__actions">
+          <button class="btn btn--m btn--primary" type="submit" data-profile-save>Зберегти</button>
+          <span class="account-saved" data-profile-status aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Розмови -->
+    <section class="account-card account-card--wide" aria-labelledby="chats-title">
+      <div class="account-card__head">
+        <h2 class="h5" id="chats-title">Мої розмови</h2>
+        <a class="btn btn--s btn--secondary" href="chat.html"><img src="assets/icons/plus.svg" width="14" height="14" alt="">Нова розмова</a>
+      </div>
+      <ul class="account-list" data-chats></ul>
+      <p class="account-empty" data-chats-empty hidden>Розмов ще немає. Надішліть фото або питання в <a href="chat.html">AI-щоденник</a>.</p>
+    </section>
+
+    <!-- Заявки -->
+    <section class="account-card account-card--wide" aria-labelledby="bookings-title">
+      <div class="account-card__head">
+        <h2 class="h5" id="bookings-title">Мої заявки на консультацію</h2>
+        <a class="btn btn--s btn--secondary" href="index.html?book=account">Записатися</a>
+      </div>
+      <ul class="account-list" data-bookings></ul>
+      <p class="account-empty" data-bookings-empty hidden>Заявок ще немає. Якщо щось турбує - запишіться, адміністраторка передзвонить.</p>
+    </section>
+  </div>
+
+  <p class="chat-disclaimer account-disclaimer">AI-помічник може помилятися й не ставить діагноз. Фото лишаються на вашому пристрої - у хмару йдуть лише текст, кількість фото та їх якість.</p>
+</main>
+
+<script src="firebase-config.js?v=20261205a"></script>
+<script src="firebase.js?v=20261205a"></script>
+<script src="account-ui.js?v=20261205a"></script>
+<script src="account.js?v=20261205a"></script>
+</body>
+</html>

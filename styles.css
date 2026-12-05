@@ -733,6 +733,29 @@ a.btn { text-decoration: none; }
   .btn--ai__label { display: none; }
 }
 
+/* ---------- Header: sign-in (account-ui.js) ---------- */
+.btn--google { gap: 8px; }
+.btn--google img, .header-icon-btn img { width: 16px; height: 16px; }
+.header-icon-btn { gap: 8px; }
+.avatar-link {
+  width: 44px; height: 44px; flex-shrink: 0; border-radius: var(--radius-full); overflow: hidden;
+  display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--text-accent);
+  font: 600 15px/1 var(--font-body); text-decoration: none; box-shadow: 0 0 0 2px var(--surface-default), 0 0 0 3px var(--border-subtle);
+}
+.avatar-link img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.avatar-link[hidden], .header-actions [hidden] { display: none !important; }
+@media (max-width: 767px) {
+  .header-icon-btn { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .site-header .btn--google { min-height: 44px; padding: 0 14px; }
+  .header-actions .btn { min-height: 44px; }
+}
+@media (max-width: 359px) {
+  .header-actions { gap: 6px; }
+  .site-header .btn--google { width: 44px; padding: 0; justify-content: center; }
+  .site-header .btn--google__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
 /* ---------- Home chat: links + looping demo animation (home-chat.js) ---------- */
 a.ai-chat { color: inherit; text-decoration: none; transition: box-shadow .2s ease, border-color .2s ease; }
 a.ai-chat:hover { border-color: rgba(81, 99, 255, 0.35); box-shadow: 0 10px 24px rgba(77, 77, 153, 0.1); }
