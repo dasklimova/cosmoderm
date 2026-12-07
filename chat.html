@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261205b">
-  <link rel="stylesheet" href="chat.css?v=20261205a">
+  <link rel="stylesheet" href="chat.css?v=20261207b">
 </head>
 <body class="chat-page">
 
@@ -38,6 +38,20 @@
     <span class="chip chip--floating"><img src="assets/icons/sparkle.svg" width="16" height="16" alt="">AI-помічник між візитами</span>
     <h1 class="h2" id="chat-intro-title">Чим допомогти<br class="d-only"> вашій шкірі сьогодні?</h1>
     <p class="chat-intro__sub">Запитайте про догляд або надішліть фото - я збережу його в щоденник і передам лікарці. Діагноз ставить лише лікар.</p>
+  </section>
+
+  <!-- Новий користувач: щоденник відкривається після заявки на консультацію -->
+  <section class="chat-gate" data-gate hidden aria-labelledby="gate-title">
+    <span class="chat-gate__img"><img src="assets/img/doctor-photo.jpg" alt="" width="160" height="160"></span>
+    <div class="chat-gate__body">
+      <h2 class="h5" id="gate-title">Щоденник починається з консультації</h2>
+      <p>Лікарка огляне шкіру, складе план лікування і зробить ваше перше фото «до». Після заявки щоденник відкриється: питання, фото й поради за вашим планом.</p>
+      <div class="chat-gate__actions">
+        <button class="btn btn--m btn--primary" type="button" data-booking="chat-gate">Записатися на консультацію</button>
+        <button class="btn btn--m btn--secondary btn--google" type="button" data-gate-sign-in hidden><img src="assets/icons/google.svg" width="16" height="16" alt="">Вже записані? Увійти</button>
+      </div>
+      <a class="chat-gate__demo" href="demo.html">Подивитися, як працює щоденник - демо</a>
+    </div>
   </section>
 
   <!-- Розмова -->
@@ -100,6 +114,6 @@
 <script src="firebase.js?v=20261205a"></script>
 <script src="account-ui.js?v=20261205a"></script>
 <script src="booking.js?v=20261207a"></script>
-<script src="chat.js?v=20261207a"></script>
+<script src="chat.js?v=20261207b"></script>
 </body>
 </html>

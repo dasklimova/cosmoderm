@@ -156,7 +156,7 @@
     const has = messages.length > 0;
     page.classList.toggle('has-thread', has);
     thread.hidden = !has;
-    newChatBtn.hidden = !has;
+    newChatBtn.hidden = !has || locked;
     list.replaceChildren(...messages.map(renderMessage));
     $('.suggestions').hidden = has;
   };
@@ -423,11 +423,49 @@
     if (a?.dataset.action === 'photo') fileInput.click();
     if (a?.dataset.action === 'care') send('Що з доглядом сьогодні?');
   });
+  /* ---------------- Gate: the diary opens after the first booking ---------------- */
+  // New visitors see «Записатися на консультацію» instead of the composer. Unlocked when this device
+  // has sent a booking (localStorage) or the account has one in Firestore (e.g. after Google sign-in).
+  const BOOKED_KEY = 'cosmoderm-booked';
+  const gate = $('[data-gate]');
+  const gateSignIn = $('[data-gate-sign-in]');
+  const introSub = $('.chat-intro__sub');
+  const SUB_OPEN = introSub.textContent;
+  const SUB_LOCKED = 'Спершу запишіться на консультацію - після заявки тут можна питати про догляд і надсилати фото. Діагноз ставить лише лікар.';
+  const bookedHere = () => { try { return localStorage.getItem(BOOKED_KEY) === '1'; } catch { return false; } };
+  let locked = !bookedHere();
+  const paintGate = () => {
+    page.classList.toggle('is-locked', locked);
+    gate.hidden = !locked;
+    introSub.textContent = locked ? SUB_LOCKED : SUB_OPEN;
+    if (locked) newChatBtn.hidden = true;
+  };
+  const unlock = () => {
+    try { localStorage.setItem(BOOKED_KEY, '1'); } catch { /* not critical */ }
+    if (!locked) return;
+    locked = false; paintGate(); render();
+    track('ai_chat_unlock');
+  };
+  const checkCloudBooking = async () => {
+    if (!locked || !store) return;
+    try { if ((await store.booking.listMine()).length) unlock(); } catch { /* stays locked */ }
+  };
+  window.addEventListener('cd:user', (e) => {
+    const u = e.detail;
+    if (gateSignIn) gateSignIn.hidden = !u || !u.isAnonymous;
+    checkCloudBooking();
+  });
+  gateSignIn?.addEventListener('click', () => window.CD_SIGN_IN && window.CD_SIGN_IN('chat-gate'));
+
   // After a booking from the diary: a note in the conversation that leads to «Мій щоденник», where the status is.
   window.addEventListener('cd:booking-success', () => {
+    const first = locked;
+    unlock();
     messages.push({
       role: 'assistant', tag: '✦ Запис на консультацію',
-      text: 'Заявку надіслано. Адміністраторка зателефонує у робочий час клініки й підбере час. Статус заявки - у «Мій щоденник».',
+      text: first
+        ? 'Заявку надіслано - адміністраторка зателефонує у робочий час клініки й підбере час. Статус заявки - у «Мій щоденник».\n\nЩоденник уже відкрито: поки чекаєте дзвінка, можете запитати про догляд або надіслати фото - я передам їх лікарці.'
+        : 'Заявку надіслано. Адміністраторка зателефонує у робочий час клініки й підбере час. Статус заявки - у «Мій щоденник».',
       card: { type: 'routine', title: 'Заявка на консультацію', sub: 'Нова - чекає дзвінка', tag: 'Надіслано', link: { label: 'Мій щоденник', href: 'account.html' } },
     });
     render(); save(); scrollToEnd();
@@ -450,6 +488,8 @@
   mq.addEventListener?.('change', setPlaceholder);
 
   load();
+  paintGate();
+  if (store && locked) store.ready().then(checkCloudBooking);
   render();
   const q = new URLSearchParams(location.search).get('q');
   if (q) { input.value = q.slice(0, 2000); autosize(); }
