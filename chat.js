@@ -405,13 +405,32 @@
     if (s) {
       const q = s.dataset.prompt;
       if (q === 'Надіслати фото') { fileInput.click(); return; }
-      if (q === 'Записатися на консультацію') { location.href = 'index.html?book=chat-reply'; return; }
+      if (q === 'Записатися на консультацію') {
+        if (window.CD_BOOKING) window.CD_BOOKING.open('chat-reply', s); else location.href = 'index.html?book=chat-reply';
+        return;
+      }
       send(q);
+      return;
+    }
+    // «Записатися» in the composer, action card and reply cards: open the form right here, without leaving the diary.
+    const book = e.target.closest('a[href^="index.html?book="]');
+    if (book && window.CD_BOOKING) {
+      e.preventDefault();
+      window.CD_BOOKING.open(new URL(book.href).searchParams.get('book') || 'chat', book);
       return;
     }
     const a = e.target.closest('[data-action]');
     if (a?.dataset.action === 'photo') fileInput.click();
     if (a?.dataset.action === 'care') send('Що з доглядом сьогодні?');
+  });
+  // After a booking from the diary: a note in the conversation that leads to «Мій щоденник», where the status is.
+  window.addEventListener('cd:booking-success', () => {
+    messages.push({
+      role: 'assistant', tag: '✦ Запис на консультацію',
+      text: 'Заявку надіслано. Адміністраторка зателефонує у робочий час клініки й підбере час. Статус заявки - у «Мій щоденник».',
+      card: { type: 'routine', title: 'Заявка на консультацію', sub: 'Нова - чекає дзвінка', tag: 'Надіслано', link: { label: 'Мій щоденник', href: 'account.html' } },
+    });
+    render(); save(); scrollToEnd();
   });
   newChatBtn.addEventListener('click', () => {
     messages = []; pending = []; busy = false;

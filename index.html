@@ -14,6 +14,11 @@
 
 <header class="site-header site-header--clear" id="top">
   <a class="logo" href="#top" aria-label="CosmoDerm - на початок сторінки">CosmoDerm</a>
+  <div class="header-actions">
+    <a class="btn btn--m btn--secondary header-icon-btn" href="account.html" aria-label="Мій щоденник">
+      <img src="assets/icons/book.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">Мій щоденник</span>
+    </a>
+  </div>
 </header>
 
 <main>
@@ -244,7 +249,7 @@
         <div class="faq-item">
           <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">Як почати?
             <img class="icon-plus" src="assets/icons/plus.svg" width="24" height="24" alt=""><img class="icon-minus" src="assets/icons/minus.svg" width="24" height="24" alt=""></button>
-          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Запишіться на консультацію. Ми створимо ваш профіль і зробимо перше фото прямо на прийомі.</p></div></div>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Відкрийте AI-щоденник - без реєстрації: поставте питання або надішліть фото. Якщо щось турбує, запишіться на консультацію прямо в щоденнику - лікарка складе план і зробить ваше перше фото «до».</p></div></div>
         </div>
       </div>
       <p class="faq-note">Не знайшли відповідь? Напишіть нам в Instagram <a href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">@cosmodermlviv</a>.</p>
@@ -284,94 +289,11 @@
   <button class="btn btn--s btn--primary btn--block" type="button" data-booking="sticky">Записатися на консультацію<img src="assets/icons/arrow-right-white.svg" width="16" height="16" alt=""></button>
 </div>
 
-<!-- Booking: модальне вікно (desktop) / bottom sheet (mobile) -->
-<dialog class="booking" id="booking" aria-labelledby="booking-title">
-  <div class="booking-panel">
-    <span class="drag-handle" aria-hidden="true"></span>
-
-    <form id="booking-form" novalidate>
-      <div class="booking-step">
-        <div class="booking-head">
-          <div>
-            <h2 class="booking-title" id="booking-title">Запис на консультацію</h2>
-            <p class="booking-sub">Залиште контакти - адміністраторка зателефонує й підбере зручний час.</p>
-          </div>
-          <button class="icon-btn" type="button" data-close aria-label="Закрити"><img src="assets/icons/close.svg" width="20" height="20" alt=""></button>
-        </div>
-
-        <div class="field" id="field-name">
-          <label class="field__label" for="name">Ім'я</label>
-          <input class="field__input" id="name" name="name" type="text" autocomplete="given-name" placeholder="Як до вас звертатися" required aria-describedby="name-error">
-          <p class="field__error" id="name-error">Вкажіть, як до вас звертатися</p>
-        </div>
-
-        <div class="field" id="field-phone">
-          <label class="field__label" for="phone">Телефон</label>
-          <input class="field__input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required aria-describedby="phone-error">
-          <p class="field__error" id="phone-error">Перевірте номер: потрібно 9 цифр після +380</p>
-        </div>
-
-        <fieldset class="field">
-          <legend class="field__label">Що турбує?</legend>
-          <div class="choices" style="margin-top:8px">
-            <label class="choice"><input type="radio" name="reason" value="Акне" checked><span>Акне</span></label>
-            <label class="choice"><input type="radio" name="reason" value="Розацеа"><span>Розацеа</span></label>
-            <label class="choice"><input type="radio" name="reason" value="Пігментація"><span>Пігментація</span></label>
-            <label class="choice"><input type="radio" name="reason" value="Інше"><span>Інше</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset class="field">
-          <legend class="field__label">Коли зручно прийняти дзвінок?</legend>
-          <div class="choices" style="margin-top:8px">
-            <label class="choice"><input type="radio" name="time" value="Зранку"><span>Ранок</span></label>
-            <label class="choice"><input type="radio" name="time" value="Вдень" checked><span>День</span></label>
-            <label class="choice"><input type="radio" name="time" value="Ввечері"><span>Вечір</span></label>
-          </div>
-        </fieldset>
-
-        <label class="checkbox">
-          <input type="checkbox" name="consent" id="consent" required>
-          <span class="checkbox__box"><img src="assets/icons/check-white.svg" width="14" height="14" alt=""></span>
-          Погоджуюся на обробку персональних даних для запису
-        </label>
-
-        <p class="form-error" id="form-error" role="alert" hidden>Не вдалося надіслати. Спробуйте ще раз або напишіть нам в Instagram.</p>
-
-        <button class="btn btn--m btn--primary btn--block" type="submit" id="submit-btn" disabled>
-          <span class="submit-label">Надіслати заявку</span><img src="assets/icons/arrow-right-white.svg" width="16" height="16" alt="">
-        </button>
-        <a class="booking-alt" href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">Або напишіть нам в Instagram @cosmodermlviv</a>
-      </div>
-    </form>
-
-    <div class="booking-success" id="booking-success" hidden>
-      <div style="display:flex;flex-direction:column;gap:24px">
-        <div class="booking-head">
-          <span class="success-icon"><img src="assets/icons/check-green.svg" width="32" height="32" alt=""></span>
-          <button class="icon-btn" type="button" data-close aria-label="Закрити"><img src="assets/icons/close.svg" width="20" height="20" alt=""></button>
-        </div>
-        <h2 class="success-title" tabindex="-1" id="success-title">Заявку надіслано</h2>
-        <p class="booking-sub" style="margin:0">Адміністраторка CosmoDerm зателефонує вам у робочий час клініки, щоб підтвердити дату й час консультації. Якщо зручніше - напишіть нам в Instagram.</p>
-        <dl class="summary">
-          <div><dt>Ім'я</dt><dd data-sum="name"></dd></div>
-          <div><dt>Телефон</dt><dd data-sum="phone"></dd></div>
-          <div><dt>Що турбує</dt><dd data-sum="reason"></dd></div>
-          <div><dt>Дзвінок</dt><dd data-sum="time"></dd></div>
-        </dl>
-        <p class="success-next">Що далі: на першій консультації лікарка огляне шкіру, складе план лікування і зробить ваше перше фото «до».</p>
-        <div class="success-actions">
-          <button class="btn btn--m btn--primary" type="button" data-close>Готово</button>
-          <a class="btn btn--m btn--secondary" href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener"><img src="assets/icons/instagram.svg" width="16" height="16" alt="">Написати в Instagram</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</dialog>
 
 <script src="firebase-config.js?v=20261205a"></script>
 <script src="firebase.js?v=20261205a"></script>
-<script src="script.js?v=20261205a"></script>
+<script src="booking.js?v=20261207a"></script>
+<script src="script.js?v=20261207a"></script>
 <script src="weight-wave.js?v=20261203a"></script>
 <script src="fan-cards.js?v=20261203a"></script>
 <script src="focus-mode.js?v=20261203a"></script>
