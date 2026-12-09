@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <title>AI-чат - CosmoDerm</title>
+  <title>AI-чат - DermaLens</title>
   <meta name="description" content="Запитайте про догляд або надішліть фото шкіри - AI-помічник збереже його в щоденник і передасть лікарці. Діагноз ставить лише лікар.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261205b">
+  <link rel="stylesheet" href="styles.css?v=20261209a">
   <link rel="stylesheet" href="chat.css?v=20261207b">
 </head>
 <body class="chat-page">
 
 <header class="site-header" id="top">
-  <a class="logo" href="index.html" aria-label="CosmoDerm - на головну">CosmoDerm</a>
+  <a class="logo" href="index.html" aria-label="DermaLens - на головну"><img class="logo__mark" src="assets/logo-mark.svg" width="34" height="34" alt="">DermaLens</a>
   <div class="header-actions">
     <button class="btn btn--m btn--secondary chat-new" type="button" data-new-chat aria-label="Новий чат" hidden>
       <img src="assets/icons/plus.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">Новий чат</span>
@@ -23,7 +23,7 @@
       <img src="assets/icons/book.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">Мій щоденник</span>
     </a>
     <button class="btn btn--m btn--secondary btn--google" type="button" data-sign-in="chat-header" hidden>
-      <img src="assets/icons/google.svg" width="16" height="16" alt=""><span class="btn--google__label">Увійти</span>
+      <img src="assets/icons/google.svg" width="16" height="16" alt=""><span class="btn--google__label"><span class="d-only">Увійти в мій щоденник</span><span class="m-only">Увійти</span></span>
     </button>
     <a class="avatar-link" href="account.html" data-avatar hidden></a>
   </div>
@@ -71,10 +71,6 @@
           <img src="assets/icons/camera.svg" width="20" height="20" alt="">
           <span>Фото</span>
         </label>
-        <a class="composer__link composer__link--outline" href="demo.html">
-          <img src="assets/icons/camera.svg" width="16" height="16" alt="">
-          <span class="d-only">Спробувати демо</span><span class="m-only">Демо</span>
-        </a>
         <a class="composer__link" href="index.html?book=chat-composer">Записатися</a>
         <span class="composer__hint" aria-live="polite"></span>
         <button class="composer__send" type="submit" aria-label="Надіслати" disabled>
@@ -106,14 +102,13 @@
     </a>
   </section>
 
-  <p class="chat-disclaimer">AI-помічник може помилятися й не ставить діагноз. Якщо різко погіршилось - набряк, біль, утруднене дихання - телефонуйте 103.<span class="chat-sync" data-sync hidden></span></p>
 </main>
 
 <script src="ai-config.js?v=20261205a"></script>
 <script src="firebase-config.js?v=20261205a"></script>
 <script src="firebase.js?v=20261205a"></script>
-<script src="account-ui.js?v=20261205a"></script>
-<script src="booking.js?v=20261207a"></script>
-<script src="chat.js?v=20261207b"></script>
+<script src="account-ui.js?v=20261209a"></script>
+<script src="booking.js?v=20261209a"></script>
+<script src="chat.js?v=20261209a"></script>
 </body>
 </html>

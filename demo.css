@@ -1,4 +1,4 @@
-/* CosmoDerm demo prototype (demo.html). Uses the tokens and components from styles.css. */
+/* DermaLens demo prototype (demo.html). Uses the tokens and components from styles.css. */
 .demo-page { background: var(--surface-section); min-height: 100vh; }
 .demo-page [hidden] { display: none !important; }
 .demo-page .site-header { background: var(--surface-section); }

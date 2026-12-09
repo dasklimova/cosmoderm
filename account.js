@@ -1,9 +1,10 @@
-// CosmoDerm - «Мій щоденник» (account.html).
+// DermaLens - «Мій щоденник» (account.html).
 // Reads and updates the patient's data in Firestore through window.CD_STORE (firebase.js):
 //   profile  users/{uid}               read + update (name, phone)
 //   chats    users/{uid}/chats         read - each opens chat.html?chat=ID
 //   bookings bookings where uid == me  read - status is set by the clinic
-// Works for anonymous visitors too (data of this device); «Увійти з Google» keeps it on any device.
+// Without sign-in: «Увійдіть у мій щоденник» + chats and bookings of this device.
+// After Google sign-in: the patient cabinet (photo of the week, questions, care plan, contacts) and «Вийти».
 (() => {
   const store = window.CD_STORE;
   const $ = (s) => document.querySelector(s);
@@ -38,15 +39,16 @@
   };
   const TIME = { Зранку: 'зранку', Вдень: 'вдень', Ввечері: 'ввечері' };
 
-  /* ---------- Who is signed in ---------- */
+  /* ---------- Who is signed in: login card or patient cabinet ---------- */
   const initials = (u) => (u.name || u.email || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
   const paintWho = (u) => {
-    const signedIn = u && !u.isAnonymous;
+    const signedIn = !!(u && !u.isAnonymous);
+    $('[data-intro]').hidden = signedIn;
+    $('[data-cabinet-head]').hidden = !signedIn;
     $('[data-who-anon]').hidden = signedIn;
-    $('[data-who-user]').hidden = !signedIn;
-    $('[data-email-field]').hidden = !signedIn;
+    document.querySelectorAll('[data-cabinet]').forEach((n) => { n.hidden = !signedIn; });
     if (!signedIn) return;
-    $('[data-who-name]').textContent = u.name || 'Без імені';
+    $('[data-who-name]').textContent = (u.name || '').split(' ')[0] || 'у щоденнику';
     $('[data-who-email]').textContent = u.email;
     $('#p-email').value = u.email;
     const av = $('[data-who-avatar]');
@@ -95,7 +97,7 @@
       track('profile_update');
     } catch (err) {
       statusEl.textContent = 'Не вдалося зберегти. Спробуйте ще раз.';
-      console.warn('[CosmoDerm] profile', err && (err.code || err.message));
+      console.warn('[DermaLens] profile', err && (err.code || err.message));
     } finally { saveBtn.disabled = false; }
   });
 
@@ -148,14 +150,15 @@
       state.hidden = true;
       content.hidden = false;
     } catch (err) {
-      console.warn('[CosmoDerm] account', err && (err.code || err.message));
+      console.warn('[DermaLens] account', err && (err.code || err.message));
       showState('Не вдалося завантажити щоденник. Перевірте інтернет і оновіть сторінку.');
     }
   };
 
-  $('[data-sign-out]').addEventListener('click', async () => {
-    await store.auth.signOut();
-    track('auth_sign_out');
+  $('[data-sign-out]').addEventListener('click', async (e) => {
+    e.currentTarget.disabled = true;
+    try { await store.auth.signOut(); track('auth_sign_out'); }
+    finally { e.currentTarget.disabled = false; }
   });
 
   // account-ui.js tells us who is signed in - on load and after every sign-in / sign-out.

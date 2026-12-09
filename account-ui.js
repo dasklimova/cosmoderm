@@ -1,7 +1,8 @@
-// CosmoDerm - sign-in controls in the header (chat.html, account.html).
+// DermaLens - sign-in controls in the header (chat.html, account.html).
 // Needs firebase.js (window.CD_STORE). Fills:
-//   [data-diary-link]  «Мій щоденник» - shown whenever Firebase is on
-//   [data-sign-in]     «Увійти з Google» - shown while the visitor is anonymous
+//   [data-sign-in]     «Увійти в мій щоденник» (Google) - shown while the visitor is anonymous;
+//                      a header button opens «Мій щоденник» (account.html) after sign-in
+//   [data-diary-link]  plain link to «Мій щоденник» - only when cloud sign-in is unavailable
 //   [data-avatar]      Google photo or initials - shown after sign-in
 // Emits 'cd:user' on window with the user summary, so pages can react.
 (() => {
@@ -9,7 +10,7 @@
   if (!store) return;
   const $ = (s) => document.querySelector(s);
   const diaryLink = $('[data-diary-link]');
-  const signInBtn = $('[data-sign-in]');
+  const signInBtns = [...document.querySelectorAll('[data-sign-in]')];
   const avatar = $('[data-avatar]');
   const track = (event, data = {}) => { (window.dataLayer = window.dataLayer || []).push({ event, ...data }); };
 
@@ -18,8 +19,8 @@
   const paint = (u) => {
     const on = store.mode === 'cloud' && !!u;
     const signedIn = on && !u.isAnonymous;
-    if (diaryLink) diaryLink.hidden = !on || signedIn;
-    if (signInBtn) signInBtn.hidden = !on || signedIn;
+    if (diaryLink) diaryLink.hidden = on;
+    signInBtns.forEach((b) => { b.hidden = !on || signedIn; });
     if (avatar) {
       avatar.hidden = !signedIn;
       if (signedIn) {
@@ -58,6 +59,11 @@
     }
   };
 
-  if (signInBtn) signInBtn.addEventListener('click', () => window.CD_SIGN_IN(signInBtn.dataset.signIn || 'header'));
+  const onAccount = /account\.html$/.test(location.pathname);
+  signInBtns.forEach((b) => b.addEventListener('click', async () => {
+    const u = await window.CD_SIGN_IN(b.dataset.signIn || 'header');
+    // One entry point: from the header, a successful sign-in opens the patient cabinet.
+    if (u && !onAccount && /header/.test(b.dataset.signIn || '')) location.href = 'account.html';
+  }));
   store.auth.onChange(paint);
 })();

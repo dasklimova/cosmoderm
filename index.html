@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CosmoDerm - AI-щоденник шкіри разом з вашим лікарем</title>
+  <title>DermaLens - AI-щоденник шкіри разом з вашим лікарем</title>
   <meta name="description" content="Фото, план лікування й питання між візитами - в одному місці. Рішення завжди ухвалює лікар.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203a">
+  <link rel="stylesheet" href="styles.css?v=20261209a">
 </head>
 <body>
 
 <header class="site-header site-header--clear" id="top">
-  <a class="logo" href="#top" aria-label="CosmoDerm - на початок сторінки">CosmoDerm</a>
+  <a class="logo" href="#top" aria-label="DermaLens - на початок сторінки"><img class="logo__mark" src="assets/logo-mark.svg" width="34" height="34" alt="">DermaLens</a>
   <div class="header-actions">
-    <a class="btn btn--m btn--secondary header-icon-btn" href="account.html" aria-label="Мій щоденник">
+    <a class="btn btn--m btn--secondary header-icon-btn" href="account.html" data-diary-link aria-label="Мій щоденник" hidden>
       <img src="assets/icons/book.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">Мій щоденник</span>
     </a>
+    <button class="btn btn--m btn--secondary btn--google" type="button" data-sign-in="home-header" hidden>
+      <img src="assets/icons/google.svg" width="16" height="16" alt=""><span class="btn--google__label"><span class="d-only">Увійти в мій щоденник</span><span class="m-only">Увійти</span></span>
+    </button>
+    <a class="avatar-link" href="account.html" data-avatar hidden></a>
   </div>
 </header>
 
@@ -29,7 +33,7 @@
       <div class="hero__text">
         <span class="chip chip--floating">
           <img src="assets/icons/sparkle.svg" width="16" height="16" alt="">
-          <span class="d-only">AI-щоденник шкіри - тепер у CosmoDerm</span><span class="m-only">AI-щоденник шкіри у CosmoDerm</span>
+          <span class="d-only">AI-щоденник шкіри - тепер у DermaLens</span><span class="m-only">AI-щоденник шкіри у DermaLens</span>
         </span>
         <h1 class="h1 weight-wave" id="hero-title" data-weight-wave data-weight-wave-min="0.55">Бачте, як змінюється<br class="d-only"> ваша шкіра - разом<br class="d-only"> з&nbsp;вашим лікарем</h1>
         <p class="hero__sub body-18">Фото, план лікування й питання між візитами - в одному місці</p>
@@ -64,7 +68,7 @@
 
   <!-- Section / Statement -->
   <section class="statement" id="how">
-    <p class="lead">CosmoDerm - це спокійний супровід вашого курсу. <span>Фотографуйте шкіру раз на тиждень, тримайте догляд удома за планом і ставте питання лікарю без тривоги. Рішення завжди ухвалює лікар.</span></p>
+    <p class="lead">DermaLens - це спокійний супровід вашого курсу. <span>Фотографуйте шкіру раз на тиждень, тримайте догляд удома за планом і ставте питання лікарю без тривоги. Рішення завжди ухвалює лікар.</span></p>
   </section>
 
   <!-- Section / Features -->
@@ -198,8 +202,8 @@
     <div class="doctor__text">
       <h2 class="h2" id="doctor-title">Рішення ухвалює<br class="d-only"> лікар</h2>
       <p class="body-18">
-        <span class="d-only">Курс веде лікарка-дерматокосметологиня.<br>AI CosmoDerm лише впорядковує фото й нотатки, щоб вона бачила повну картину між візитами.</span>
-        <span class="m-only">Курс веде лікарка-дерматокосметологиня Юлія Дідик. AI CosmoDerm лише впорядковує фото й нотатки, щоб вона бачила повну картину між візитами.</span>
+        <span class="d-only">Курс веде лікарка-дерматокосметологиня.<br>AI DermaLens лише впорядковує фото й нотатки, щоб вона бачила повну картину між візитами.</span>
+        <span class="m-only">Курс веде лікарка-дерматокосметологиня Юлія Дідик. AI DermaLens лише впорядковує фото й нотатки, щоб вона бачила повну картину між візитами.</span>
       </p>
       <ul class="trust-list" style="list-style:none;padding:0;margin:0">
         <li class="trust-item"><span class="icon-badge"><img src="assets/icons/lock-green.svg" width="16" height="16" alt=""></span>Фото бачите лише ви та ваш лікар</li>
@@ -210,7 +214,7 @@
     <figure class="doctor__photo" style="margin:0">
       <img src="assets/img/doctor-photo.jpg" width="604" height="616" alt="Лікарка в білому халаті тримає планшет з фото шкіри пацієнтки" loading="lazy">
       <figcaption class="photo-caption">
-        <p class="photo-caption__place"><img src="assets/icons/map-pin.svg" width="18" height="18" alt=""><span class="d-only">Клініка CosmoDerm</span><span class="m-only">Клініка CosmoDerm, Львів</span></p>
+        <p class="photo-caption__place"><img src="assets/icons/map-pin.svg" width="18" height="18" alt=""><span class="d-only">Клініка DermaLens</span><span class="m-only">Клініка DermaLens, Львів</span></p>
         <p class="photo-caption__meta">Естетична медицина · @cosmodermlviv</p>
       </figcaption>
     </figure>
@@ -269,7 +273,7 @@
 
 <footer class="site-footer" id="footer">
   <div class="footer-top">
-    <a class="logo" href="#top">CosmoDerm</a>
+    <a class="logo" href="#top"><img class="logo__mark" src="assets/logo-mark.svg" width="34" height="34" alt="">DermaLens</a>
     <ul class="footer-links">
       <li><a href="#how">Як це працює</a></li>
       <li><a href="#features">Можливості</a></li>
@@ -281,7 +285,7 @@
     </ul>
   </div>
   <hr class="footer-divider">
-  <p class="footer-copy">© 2026 CosmoDerm</p>
+  <p class="footer-copy">© 2026 DermaLens</p>
 </footer>
 
 <!-- Sticky CTA (mobile): з’являється після hero, ховається біля CTA-банера й футера -->
@@ -292,8 +296,9 @@
 
 <script src="firebase-config.js?v=20261205a"></script>
 <script src="firebase.js?v=20261205a"></script>
-<script src="booking.js?v=20261207a"></script>
-<script src="script.js?v=20261207a"></script>
+<script src="account-ui.js?v=20261209a"></script>
+<script src="booking.js?v=20261209a"></script>
+<script src="script.js?v=20261209a"></script>
 <script src="weight-wave.js?v=20261203a"></script>
 <script src="fan-cards.js?v=20261203a"></script>
 <script src="focus-mode.js?v=20261203a"></script>

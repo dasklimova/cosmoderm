@@ -1,4 +1,4 @@
-// CosmoDerm demo - "Фото тижня" prototype.
+// DermaLens demo - "Фото тижня" prototype.
 // Screens (hash routes): #patients → #home → #tips → #check → #result → #ask
 // Real: photo upload, light/sharpness check, compare slider, care-plan checkboxes, routing.
 // Mocked (demo-data.js): patients, doctor's replies.

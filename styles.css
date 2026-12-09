@@ -1,4 +1,4 @@
-/* CosmoDerm v3 - tokens mirror Figma variables (Color tokens, Spacing & Radius) */
+/* DermaLens v3 - tokens mirror Figma variables (Color tokens, Spacing & Radius) */
 :root {
   --text-primary: #1c1d27;
   --text-secondary: rgba(28, 29, 39, 0.65);
@@ -65,7 +65,8 @@ a { color: inherit; }
 .h3 { font: 400 44px/1.08 var(--font-heading); letter-spacing: -0.01em; }
 .h5 { font: 400 24px/1.2 var(--font-heading); }
 .lead { font: 400 44px/1.18 var(--font-heading); letter-spacing: -0.01em; }
-.logo { font: 500 30px/1 var(--font-logo); letter-spacing: 0.02em; text-decoration: none; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 500 30px/1 var(--font-logo); letter-spacing: 0.02em; text-decoration: none; }
+.logo__mark { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .body-18 { font-size: 18px; line-height: 1.45; }
 .muted-60 { color: rgba(28, 29, 39, 0.6); }
 

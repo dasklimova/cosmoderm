@@ -1,4 +1,4 @@
-// CosmoDerm AI-чат - сервер (Cloudflare Worker) між сайтом і Claude.
+// DermaLens AI-чат - сервер (Cloudflare Worker) між сайтом і Claude.
 // Ключ Anthropic зберігається тут як секрет і ніколи не потрапляє в браузер.
 // Сайт надсилає POST /chat { messages: [{ role, text, images: [{ media_type, data(base64) }] }] }
 // і отримує { reply, triage: "routine" | "urgent" }.
@@ -9,7 +9,7 @@ const MAX_MESSAGES = 20;
 const MAX_IMAGES = 4;
 const MAX_IMAGE_B64 = 7_000_000; // ~5 MB after decoding
 
-const SYSTEM = `Ти - AI-помічник CosmoDerm, AI-щоденника шкіри при косметологічній клініці у Львові.
+const SYSTEM = `Ти - AI-помічник DermaLens, AI-щоденника шкіри при косметологічній клініці у Львові.
 Пацієнтки проходять курс лікування (акне, розацеа, пігментація тощо) і пишуть тобі між візитами до лікарки.
 
 Твої задачі:

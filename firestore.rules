@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// CosmoDerm - Firestore security rules.
+// DermaLens - Firestore security rules.
 // Paste into Firebase console → Firestore Database → Rules → Publish.
 //
 // Who can do what:

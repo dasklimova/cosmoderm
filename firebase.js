@@ -1,4 +1,4 @@
-// CosmoDerm - Firebase connection (window.CD_STORE).
+// DermaLens - Firebase connection (window.CD_STORE).
 //
 // Main scenario: the patient sends photos and questions in the AI diary (chat.html),
 // gets care advice, and if something is wrong - books a consultation (index.html).
@@ -37,7 +37,7 @@
   };
 
   const withTimeout = (p, ms) => Promise.race([p, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
-  const warn = (e) => console.warn('[CosmoDerm] Firebase недоступний - дані зберігаються лише в цьому браузері.', e && (e.code || e.message));
+  const warn = (e) => console.warn('[DermaLens] Firebase недоступний - дані зберігаються лише в цьому браузері.', e && (e.code || e.message));
 
   let cloud = null; // { fs, db, A (auth SDK), auth }
   let mode = 'local';
@@ -106,7 +106,7 @@
         return () => listeners.delete(cb);
       },
       // Google sign-in. An anonymous account is linked (same uid, data kept).
-      // If this Google account already has a CosmoDerm diary, we switch to it.
+      // If this Google account already has a DermaLens diary, we switch to it.
       async signInWithGoogle() {
         await ready();
         if (!cloud) throw new Error('firebase-unavailable');

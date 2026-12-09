@@ -1,4 +1,4 @@
-// AI-чат CosmoDerm (chat.html)
+// AI-чат DermaLens (chat.html)
 // Працює у двох режимах:
 //  • демо - відповіді з підготовлених сценаріїв прямо в браузері (за замовчуванням);
 //  • справжній AI - якщо в ai-config.js вказано endpoint сервера з папки worker/ (Claude).
@@ -247,7 +247,7 @@
   const PHOTO_TIPS = 'Щоб лікарка бачила динаміку, знімайте щоразу однаково:\n- денне світло з вікна, без спалаху й фільтрів;\n- той самий ракурс: анфас і два профілі;\n- чиста шкіра, без макіяжу;\n- телефон на рівні обличчя, на відстані витягнутої руки.';
   const NO_DIAGNOSIS = 'Я не оцінюю стан шкіри й не ставлю діагноз - це робить лікарка.';
   const SENT_CARD = (photo) => ({ type: 'routine', title: 'Передано лікарці', sub: 'Позначено: не терміново · відповідь у робочий час', tag: 'Передано', photo });
-  const BOOK_CARD = { type: 'routine', title: 'Консультація в CosmoDerm', sub: 'Адміністратор передзвонить і підбере час', link: { label: 'Записатися', href: 'index.html?book=chat-reply' } };
+  const BOOK_CARD = { type: 'routine', title: 'Консультація в DermaLens', sub: 'Адміністратор передзвонить і підбере час', link: { label: 'Записатися', href: 'index.html?book=chat-reply' } };
 
   const RULES = [
     { re: /набряк|задиха|дихат|температур|гній|кровит|сильн\S* біл|опік|алергі|кропив/i, reply: () => ({
@@ -275,7 +275,7 @@
       card: BOOK_CARD }) },
     // No \b here: in JS it only knows Latin letters, so it never matches after a Cyrillic word.
     { re: /^\s*(привіт|вітаю|добр\S* (день|ранок|вечір)|hello|hi)(?=$|[\s!,.?)])/i, reply: () => ({
-      text: 'Вітаю! Я AI-помічник CosmoDerm. Можу підказати щодо догляду за вашим планом, прийняти фото шкіри для щоденника й передати питання лікарці.',
+      text: 'Вітаю! Я AI-помічник DermaLens. Можу підказати щодо догляду за вашим планом, прийняти фото шкіри для щоденника й передати питання лікарці.',
       replies: ['Що з доглядом сьогодні?', 'Як зробити фото?'] }) },
     { re: /дякую|спасибі|дяки/i, reply: () => ({ text: 'Будь ласка! Якщо щось зміниться - пишіть або надсилайте фото, я поруч.' }) },
   ];
@@ -534,7 +534,7 @@
         });
         save(); render(); scrollToEnd();
         track('ai_chat_open', { from: 'diary' });
-      } catch (err) { console.warn('[CosmoDerm] Не вдалося відкрити розмову', err && (err.code || err.message)); }
+      } catch (err) { console.warn('[DermaLens] Не вдалося відкрити розмову', err && (err.code || err.message)); }
       finally { history.replaceState(null, '', location.pathname); }
     });
   }

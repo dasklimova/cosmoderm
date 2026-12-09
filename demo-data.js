@@ -1,4 +1,4 @@
-// CosmoDerm - demo data for the "Фото тижня" prototype (demo.html).
+// DermaLens - demo data for the "Фото тижня" prototype (demo.html).
 // Everything here is prepared in advance: no server, no real AI, no database.
 // Photos are real patient photos used with written consent; names are changed.
 // Rules: AI comments only on photo quality and conditions, never on diagnosis or treatment.
@@ -9,7 +9,7 @@ window.COSMODERM_DEMO = {
 
   doctor: {
     title: 'Ваша лікарка',
-    role: 'лікарка-косметолог, CosmoDerm',
+    role: 'лікарка-косметолог, DermaLens',
     replyDelayMs: 2600,
     replyNote: 'Демо-відповідь лікарки, підготовлена для прототипу',
   },

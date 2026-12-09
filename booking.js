@@ -1,4 +1,4 @@
-// CosmoDerm - booking dialog, shared by index.html and chat.html (Guideline §4).
+// DermaLens - booking dialog, shared by index.html and chat.html (Guideline §4).
 // Injects <dialog id="booking"> if the page has none, wires [data-booking] buttons and ?book=… deep links,
 // exposes window.CD_BOOKING.open(source, trigger) and fires 'cd:booking-success' on window.
 (() => {
@@ -77,7 +77,7 @@
           <button class="icon-btn" type="button" data-close aria-label="Закрити"><img src="assets/icons/close.svg" width="20" height="20" alt=""></button>
         </div>
         <h2 class="success-title" tabindex="-1" id="success-title">Заявку надіслано</h2>
-        <p class="booking-sub" style="margin:0">Адміністраторка CosmoDerm зателефонує вам у робочий час клініки, щоб підтвердити дату й час консультації. Статус заявки видно в «Мій щоденник».</p>
+        <p class="booking-sub" style="margin:0">Адміністраторка DermaLens зателефонує вам у робочий час клініки, щоб підтвердити дату й час консультації. Статус заявки видно в «Мій щоденник».</p>
         <dl class="summary">
           <div><dt>Ім'я</dt><dd data-sum="name"></dd></div>
           <div><dt>Телефон</dt><dd data-sum="phone"></dd></div>

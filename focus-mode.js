@@ -1,5 +1,5 @@
 // Focus mode - ported from DesignBookmark "Focus mode" (motion-src/focus-mode + shared/motion.js),
-// adapted to CosmoDerm's home-care reminders.
+// adapted to DermaLens's home-care reminders.
 // Every reminder has y, scale, opacity and a wobble on springs. A new one drops in on top, the others
 // are pushed down and the fourth slides away under the bar. "Тихий режим" on: the reminders stack up
 // under the newest, then the stack drops under the bar and the held count rolls once. A reminder that
