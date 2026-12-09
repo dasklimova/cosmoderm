@@ -66,6 +66,131 @@ a.account-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 
 .account-disclaimer { margin-top: 32px; text-align: center; font-size: 12px; line-height: 1.5; color: var(--text-tertiary); }
 
+/* ---------- Кабінет пацієнта - дашборд (після входу) ---------- */
+.account-page.is-cabinet .account-main { width: min(var(--content), calc(100% - 2 * var(--page-margin))); padding-top: 28px; }
+.account-page.is-cabinet [data-anon-only] { display: none; }
+.cabinet-user { display: flex; align-items: center; gap: 12px; }
+.cabinet-user__text { display: flex; flex-direction: column; gap: 2px; }
+.cabinet-user__name { font: 500 15px/1.2 var(--font-body); }
+.cabinet-user__sub { font-size: 13px; color: var(--text-tertiary); }
+
+.dash-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; }
+.dash-title__text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dash-crumbs { font-size: 14px; color: var(--text-tertiary); }
+.dash-title__actions { display: flex; gap: 12px; flex-shrink: 0; }
+
+.dash { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 16px; }
+.dash-row { display: grid; gap: 16px; }
+.dash-row--top { grid-template-columns: 400px minmax(0, 1.2fr) minmax(0, 1fr); }
+.dash-row--bottom { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.dash-col { display: grid; gap: 16px; }
+.dash-card { background: var(--surface-default); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: 0 12px 30px rgba(77, 77, 153, 0.06); }
+.dash-head { display: flex; align-items: center; gap: 12px; }
+.dash-head__title { flex: 1; min-width: 0; font: 500 18px/1.3 var(--font-body); }
+.dash-badge { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-accent); }
+.dash-badge--success { background: var(--success-soft); }
+.dash-badge--attention { background: var(--attention-soft); }
+.dash-big { font: 400 30px/1.15 var(--font-heading); letter-spacing: -0.01em; }
+.dash-muted { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.dash-note { font-size: 14px; color: var(--text-success); }
+
+/* patient */
+.dash-patient { justify-content: space-between; min-height: 460px; padding: 28px; background: linear-gradient(160deg, var(--surface-default) 0%, var(--surface-accent) 55%, var(--surface-hero-tint) 100%); }
+.dash-patient__who { display: flex; flex-direction: column; gap: 6px; }
+.dash-patient__avatar { width: 112px; height: 112px; margin-bottom: 18px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface-default); color: var(--text-accent); font: 400 40px/1 var(--font-heading); box-shadow: 0 10px 30px rgba(81, 99, 255, 0.18); }
+.dash-patient__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.dash-patient__course { font-size: 14px; line-height: 1.45; color: var(--text-secondary); }
+.dash-patient__actions { display: flex; gap: 10px; }
+.dash-round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-default); box-shadow: 0 4px 14px rgba(28, 29, 39, 0.08); transition: transform .2s ease; }
+.dash-round:hover { transform: translateY(-2px); }
+.dash-round:focus-visible, .dash-ai:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* photo of the week */
+.dash-compare { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 260px; }
+.dash-compare figure { position: relative; margin: 0; border-radius: 20px; overflow: hidden; background: var(--surface-muted); }
+.dash-compare img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dash-compare figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: var(--radius-full); background: var(--surface-default); font: 500 12px/1.2 var(--font-body); }
+.dash-compare__empty { display: grid; place-items: center; padding: 16px; text-align: center; font-size: 14px; color: var(--text-tertiary); }
+.dash-compare--none { grid-template-columns: 1fr; }
+.dash-ai { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 12px; border-radius: var(--radius-full); background: var(--accent); color: var(--text-on-dark); text-decoration: none; }
+.dash-ai__spark { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.2); }
+.dash-ai__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.35; }
+.dash-ai__text b { font-weight: 500; font-size: 15px; }
+.dash-ai__go { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-default); }
+
+/* course */
+.dash-course__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 14px; }
+.dash-ticks { display: flex; gap: 3px; height: 36px; }
+.dash-ticks i { flex: 1; border-radius: 2px; background: var(--border-default); }
+.dash-ticks i.is-on { background: var(--accent); }
+
+/* plan: week grid (desktop) + day list (mobile) */
+.dash-week { display: grid; grid-template-columns: 72px repeat(7, minmax(0, 1fr)); row-gap: 14px; column-gap: 0; align-items: center; }
+.dash-week__days { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(7, 1fr); padding: 4px; border-radius: var(--radius-full); background: var(--surface-muted); }
+.dash-week__day { padding: 8px 0; text-align: center; border-radius: var(--radius-full); font: 500 13px/1.2 var(--font-body); color: var(--text-secondary); }
+.dash-week__day.is-today { background: var(--surface-default); color: var(--text-accent); }
+.dash-week__part { grid-column: 1; font: 500 13px/1.2 var(--font-body); color: var(--text-tertiary); }
+.dash-event { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0 4px; padding: 6px 14px 6px 6px; border-radius: var(--radius-full); background: var(--surface-default); box-shadow: 0 4px 12px rgba(28, 29, 39, 0.08); }
+.dash-event .dash-badge { width: 36px; height: 36px; }
+.dash-event__text { min-width: 0; display: flex; flex-direction: column; }
+.dash-event__text b { font: 500 14px/1.3 var(--font-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-event__text span { font-size: 13px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-event--compact { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 6px; border-radius: 18px; text-align: center; }
+.dash-event--compact .dash-event__text b { font-size: 12px; white-space: normal; line-height: 1.2; }
+.dash-event--compact .dash-event__text span { display: none; }
+.dash-patient.has-photo { background-size: cover; background-position: center; }
+.dash-patient.has-photo .dash-patient__avatar { display: none; }
+.dash-day { display: none; }
+.dash-day__chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.dash-day__chip { flex-shrink: 0; width: 44px; padding: 8px 0; border: 0; border-radius: 16px; background: var(--surface-muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font: 500 15px/1.2 var(--font-body); color: var(--text-primary); cursor: pointer; }
+.dash-day__chip small { font-size: 11px; color: var(--text-tertiary); }
+.dash-day__chip.is-active { background: var(--accent); color: var(--text-on-dark); }
+.dash-day__chip.is-active small { color: var(--text-on-dark); }
+.dash-day__list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.dash-day__item { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 18px; background: var(--surface-muted); }
+.dash-day__item .dash-badge { width: 36px; height: 36px; background: var(--surface-default); }
+.dash-day__item .dash-event__text { flex: 1; }
+.dash-day__time { font: 500 13px/1.2 var(--font-body); color: var(--text-secondary); }
+
+/* tiles */
+.dash-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dash-tile { gap: 10px; justify-content: space-between; }
+.dash-tile__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; color: var(--text-secondary); }
+.dash-tile__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dash-tile__sub { font-size: 13px; color: var(--text-tertiary); }
+.dash-bars { display: flex; align-items: flex-end; gap: 3px; height: 28px; }
+.dash-bars i { width: 6px; border-radius: 2px; background: var(--accent); }
+.dash-bars i.is-low { opacity: .3; }
+.dash-bars--success i { background: var(--success); }
+
+@media (max-width: 1279px) {
+  .dash-row--top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dash-patient { min-height: 0; }
+  .dash-col { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+  .dash-row--bottom { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1023px) {
+}
+@media (max-width: 767px) {
+  .account-page.is-cabinet .account-main { padding-top: 8px; }
+  .dash-title { flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 16px; }
+  .dash-title__actions { flex-direction: column; }
+  .dash-title__actions .btn { min-height: 44px; justify-content: center; }
+  .dash-row--top, .dash-col { grid-template-columns: minmax(0, 1fr); }
+  .dash-card { padding: 20px; border-radius: 24px; gap: 14px; }
+  .dash-patient { padding: 20px; min-height: 280px; }
+  .cabinet-user__text { display: none; }
+  .dash-patient__avatar { width: 88px; height: 88px; font-size: 32px; margin-bottom: 12px; }
+  .dash-compare { min-height: 190px; gap: 10px; }
+  .dash-big { font-size: 22px; }
+  .dash-ticks { height: 28px; gap: 2px; }
+  .dash-week { display: none; }
+  .dash-day { display: block; }
+  .dash-tiles { gap: 12px; }
+  .dash-tiles .dash-card { padding: 16px; }
+  .dash-badge { width: 40px; height: 40px; }
+}
+
 @media (max-width: 767px) {
   .account-main { padding: 16px 0 32px; }
   .account-intro { padding: 8px 0 20px; gap: 12px; }

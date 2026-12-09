@@ -17,6 +17,8 @@ rules_version = '2';
 //   consent = true and status 'new'. The patient can READ only their own requests (to see the
 //   status). Only the clinic changes status or deletes, in the Firebase console.
 // - "Фото тижня" demo: users/{uid}/demo/state - choices only, no photos, no free text.
+// - Treatment plan users/{uid}/plan/current: written only by the clinic in the Firebase console
+//   (course, weeks, next visit, care plan). The patient can only READ it in «Мій щоденник».
 // - Only a fixed set of fields with checked types and sizes is accepted.
 // - Everything else in the database is closed.
 service cloud.firestore {
@@ -127,6 +129,11 @@ service cloud.firestore {
       allow read: if signedInAs(uid);
       allow create: if signedInAs(uid) && validEntry(request.resource.data);
       allow update, delete: if false;
+    }
+
+    match /users/{uid}/plan/{doc} {
+      allow read: if signedInAs(uid);
+      allow write: if false;
     }
 
     match /users/{uid}/demo/state {

@@ -260,6 +260,19 @@
       },
     },
 
+    /* ---------- Treatment plan from the clinic: users/{uid}/plan/current (read-only) ---------- */
+    // Filled by the clinic in the Firebase console. null when there is none yet (or rules not published).
+    plan: {
+      async get() {
+        await ready();
+        if (!cloud) return null;
+        try {
+          const snap = await withTimeout(cloud.fs.getDoc(ref('users', uid(), 'plan', 'current')), TIMEOUT_MS);
+          return snap.exists() ? snap.data() : null;
+        } catch (e) { warn(e); return null; }
+      },
+    },
+
     /* ---------- AI skin diary: users/{uid}/diary (append-only) ---------- */
     diary: {
       async add(entry) {

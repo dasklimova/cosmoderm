@@ -9,21 +9,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500&family=Montserrat:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261209a">
-  <link rel="stylesheet" href="account.css?v=20261209a">
+  <link rel="stylesheet" href="styles.css?v=20261210a">
+  <link rel="stylesheet" href="account.css?v=20261210a">
 </head>
 <body class="account-page">
 
 <header class="site-header" id="top">
   <a class="logo" href="index.html" aria-label="DermaLens - на головну"><img class="logo__mark" src="assets/logo-mark.svg" width="34" height="34" alt="">DermaLens</a>
   <div class="header-actions">
-    <a class="btn btn--m btn--accent header-icon-btn" href="chat.html" aria-label="AI-щоденник">
+    <a class="btn btn--m btn--accent header-icon-btn" href="chat.html" aria-label="AI-щоденник" data-anon-only>
       <img src="assets/icons/sparkle-white.svg" width="16" height="16" alt=""><span class="d-only" aria-hidden="true">AI-щоденник</span>
     </a>
     <button class="btn btn--m btn--secondary btn--google" type="button" data-sign-in="account-header" hidden>
       <img src="assets/icons/google.svg" width="16" height="16" alt=""><span class="btn--google__label"><span class="d-only">Увійти в мій щоденник</span><span class="m-only">Увійти</span></span>
     </button>
-    <span class="avatar-link" data-avatar hidden></span>
+    <div class="cabinet-user" data-cabinet hidden>
+      <span class="avatar-link" data-who-avatar aria-hidden="true"></span>
+      <span class="cabinet-user__text d-only"><span class="cabinet-user__name" data-who-fullname></span><span class="cabinet-user__sub" data-course-short>Кабінет пацієнта</span></span>
+      <button class="btn btn--s btn--secondary" type="button" data-sign-out>Вийти</button>
+    </div>
   </div>
 </header>
 
@@ -35,15 +39,16 @@
     <p class="account-sub">Розмови з AI-помічником, план догляду, ваші дані для зв’язку та заявки на консультацію - в одному місці.</p>
   </section>
 
-  <!-- Після входу: кабінет пацієнта -->
-  <section class="cabinet-head" data-cabinet-head hidden aria-labelledby="cabinet-title">
-    <span class="avatar-link avatar-link--l" data-who-avatar aria-hidden="true"></span>
-    <div class="cabinet-head__text">
-      <p class="cabinet-eyebrow">Кабінет пацієнта</p>
-      <h1 class="h3" id="cabinet-title">Вітаємо, <span data-who-name></span></h1>
-      <p class="cabinet-head__email" data-who-email></p>
+  <!-- Після входу: кабінет пацієнта (дашборд) -->
+  <section class="dash-title" data-cabinet hidden>
+    <div class="dash-title__text">
+      <p class="dash-crumbs">Мій щоденник&nbsp; / &nbsp;Кабінет пацієнта</p>
+      <h1 class="h3">Вітаємо, <span data-who-name></span></h1>
     </div>
-    <button class="btn btn--m btn--secondary" type="button" data-sign-out>Вийти</button>
+    <div class="dash-title__actions">
+      <a class="btn btn--m btn--secondary" href="chat.html">Новий запис у щоденник</a>
+      <button class="btn btn--m btn--primary" type="button" data-booking="account">Записатися на консультацію</button>
+    </div>
   </section>
 
   <p class="account-state" data-state>Завантажуємо щоденник…</p>
@@ -60,39 +65,81 @@
       </button>
     </section>
 
-    <!-- Кабінет (лише після входу) -->
-    <section class="account-card cabinet-card" data-cabinet hidden aria-labelledby="photo-title">
-      <span class="icon-badge"><img src="assets/icons/camera.svg" width="22" height="22" alt=""></span>
-      <h2 class="h5" id="photo-title">Фото тижня</h2>
-      <p>Раз на тиждень знімайте шкіру в тих самих умовах і надсилайте в AI-щоденник - так зміни видно чесно, а лікарка бачить їх між візитами.</p>
-      <a class="btn btn--m btn--accent" href="chat.html"><img src="assets/icons/camera.svg" class="icon-white" width="16" height="16" alt="">Надіслати фото</a>
-    </section>
-    <section class="account-card cabinet-card" data-cabinet hidden aria-labelledby="ask-title">
-      <span class="icon-badge"><img src="assets/icons/message.svg" width="22" height="22" alt=""></span>
-      <h2 class="h5" id="ask-title">Є питання між візитами?</h2>
-      <p>Напишіть в AI-щоденник: порада буде за планом вашого курсу, а питання й фото побачить лікарка.</p>
-      <a class="btn btn--m btn--secondary" href="chat.html"><img src="assets/icons/message.svg" width="16" height="16" alt="">Запитати</a>
-    </section>
-    <section class="account-card account-card--wide" data-cabinet hidden aria-labelledby="plan-title">
-      <div class="account-card__head">
-        <h2 class="h5" id="plan-title">План догляду</h2>
-        <span class="tag tag--accent-soft">Складає лікарка</span>
+    <!-- Дашборд (лише після входу) -->
+    <div class="dash" data-cabinet hidden>
+      <div class="dash-row dash-row--top">
+        <section class="dash-card dash-patient" aria-label="Пацієнтка">
+          <div class="dash-patient__who">
+            <span class="dash-patient__avatar" data-who-avatar-l aria-hidden="true"></span>
+            <h2 class="h4 dash-patient__name" data-who-fullname></h2>
+            <p class="dash-patient__course" data-course-line>Курс складе лікарка на консультації</p>
+          </div>
+          <div class="dash-patient__actions">
+            <a class="dash-round" href="chat.html" aria-label="Запитати в AI-щоденнику"><img src="assets/icons/message.svg" width="20" height="20" alt=""></a>
+            <a class="dash-round" href="chat.html" aria-label="Надіслати фото"><img src="assets/icons/camera.svg" width="20" height="20" alt=""></a>
+            <a class="dash-round" href="#bookings" aria-label="Мої заявки"><img src="assets/icons/calendar.svg" width="20" height="20" alt=""></a>
+          </div>
+        </section>
+
+        <section class="dash-card dash-photo" aria-labelledby="photo-title">
+          <div class="dash-head">
+            <span class="dash-badge"><img src="assets/icons/camera.svg" width="18" height="18" alt=""></span>
+            <h2 class="dash-head__title" id="photo-title">Фото тижня</h2>
+            <span class="tag tag--accent-soft" data-photo-week hidden></span>
+          </div>
+          <div class="dash-compare" data-compare></div>
+          <a class="dash-ai" href="chat.html">
+            <span class="dash-ai__spark"><img src="assets/icons/sparkle-white.svg" width="18" height="18" alt=""></span>
+            <span class="dash-ai__text"><b>AI-перевірка фото</b><span data-photo-check>Надішліть фото тижня в AI-щоденник - перевіримо світло й чіткість</span></span>
+            <span class="dash-ai__go"><img src="assets/icons/arrow-right.svg" width="16" height="16" alt=""></span>
+          </a>
+        </section>
+
+        <div class="dash-col">
+          <section class="dash-card" aria-labelledby="course-title">
+            <div class="dash-head">
+              <span class="dash-badge"><img src="assets/icons/file-check-green.svg" width="18" height="18" alt=""></span>
+              <h2 class="dash-head__title" id="course-title">Курс лікування</h2>
+            </div>
+            <div data-course></div>
+          </section>
+          <section class="dash-card" aria-labelledby="visit-title">
+            <div class="dash-head">
+              <span class="dash-badge"><img src="assets/icons/calendar.svg" width="18" height="18" alt=""></span>
+              <h2 class="dash-head__title" id="visit-title">Наступний візит</h2>
+              <span class="tag" data-visit-tag hidden></span>
+            </div>
+            <div data-visit></div>
+          </section>
+        </div>
       </div>
-      <p class="account-empty">План з’явиться тут після консультації: лікарка складе його під вашу шкіру - ранок, вечір і процедури.</p>
-    </section>
+
+      <div class="dash-row dash-row--bottom">
+        <section class="dash-card dash-plan" aria-labelledby="plan-title">
+          <div class="dash-head">
+            <span class="dash-badge"><img src="assets/icons/sun.svg" width="18" height="18" alt=""></span>
+            <h2 class="dash-head__title" id="plan-title">План догляду на тиждень</h2>
+            <span class="tag tag--accent-soft">Складає лікарка</span>
+          </div>
+          <div data-plan></div>
+        </section>
+
+        <div class="dash-tiles" data-tiles></div>
+      </div>
+    </div>
 
     <!-- Заявки -->
-    <section class="account-card account-card--wide" aria-labelledby="bookings-title">
+    <section class="account-card account-card--wide" id="bookings" aria-labelledby="bookings-title">
       <div class="account-card__head">
         <h2 class="h5" id="bookings-title">Мої заявки на консультацію</h2>
-        <a class="btn btn--s btn--secondary" href="index.html?book=account">Записатися</a>
+        <button class="btn btn--s btn--secondary" type="button" data-booking="account-bookings">Записатися</button>
       </div>
       <ul class="account-list" data-bookings></ul>
       <p class="account-empty" data-bookings-empty hidden>Заявок ще немає. Якщо щось турбує - запишіться, адміністраторка передзвонить.</p>
     </section>
 
     <!-- Розмови -->
-    <section class="account-card account-card--wide" aria-labelledby="chats-title">
+    <section class="account-card account-card--wide" id="chats" aria-labelledby="chats-title">
       <div class="account-card__head">
         <h2 class="h5" id="chats-title">Мої розмови</h2>
         <a class="btn btn--s btn--secondary" href="chat.html"><img src="assets/icons/plus.svg" width="14" height="14" alt="">Нова розмова</a>
@@ -133,8 +180,9 @@
 </main>
 
 <script src="firebase-config.js?v=20261205a"></script>
-<script src="firebase.js?v=20261205a"></script>
-<script src="account-ui.js?v=20261209a"></script>
-<script src="account.js?v=20261209a"></script>
+<script src="firebase.js?v=20261210a"></script>
+<script src="account-ui.js?v=20261210a"></script>
+<script src="booking.js?v=20261209b"></script>
+<script src="account.js?v=20261210a"></script>
 </body>
 </html>
