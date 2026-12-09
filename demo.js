@@ -15,7 +15,6 @@
   const track = (event, data = {}) => { (window.dataLayer = window.dataLayer || []).push({ event, ...data }); };
   const MAX_BYTES = 15 * 1024 * 1024;
 
-  document.querySelector('.demo-banner__text').textContent = D.disclaimer;
 
   /* ---------------- State (saved via CD_STORE, restored on reload) ---------------- */
   const store = window.CD_STORE || null;
@@ -498,16 +497,10 @@
   }
 
   /* ---------------- Start: restore saved progress, then show the screen ---------------- */
-  const banner = document.querySelector('[data-sync]');
-  const showSync = () => {
-    if (!banner || !store) return;
-    banner.textContent = store.mode === 'cloud' ? 'Прогрес зберігається в хмарі (Firebase)' : 'Прогрес зберігається в цьому браузері';
-    banner.hidden = false;
-  };
   if (!store) { route(); return; }
   app.innerHTML = '<p class="demo-loading">Завантажуємо ваш прогрес…</p>';
   Promise.race([store.load(), wait(9000).then(() => null)])
     .then(restore)
     .catch(() => {})
-    .finally(() => { showSync(); route(); });
+    .finally(route);
 })();
