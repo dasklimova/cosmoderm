@@ -61,12 +61,11 @@
           Погоджуюся на обробку персональних даних для запису
         </label>
 
-        <p class="form-error" id="form-error" role="alert" hidden>Не вдалося надіслати. Спробуйте ще раз або напишіть нам в Instagram.</p>
+        <p class="form-error" id="form-error" role="alert" hidden>Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.</p>
 
         <button class="btn btn--m btn--primary btn--block" type="submit" id="submit-btn" disabled>
           <span class="submit-label">Надіслати заявку</span><img src="assets/icons/arrow-right-white.svg" width="16" height="16" alt="">
         </button>
-        <a class="booking-alt" href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">Або напишіть нам в Instagram @cosmodermlviv</a>
       </div>
     </form>
 

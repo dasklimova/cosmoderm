@@ -65,7 +65,7 @@
         quizResult.textContent = '';
         window.CD_BOOKING?.open('quiz', opt);
       } else {
-        quizResult.innerHTML = 'Чудово! Якщо захочете підтримати результат - <a href="https://instagram.com/cosmodermlviv" target="_blank" rel="noopener">напишіть нам в Instagram</a>.';
+        quizResult.innerHTML = 'Чудово! Щоб підтримати результат, ведіть <a href="chat.html">AI-щоденник</a> - фото раз на тиждень і питання лікарці.';
       }
     });
   });

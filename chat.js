@@ -428,7 +428,6 @@
   // has sent a booking (localStorage) or the account has one in Firestore (e.g. after Google sign-in).
   const BOOKED_KEY = 'cosmoderm-booked';
   const gate = $('[data-gate]');
-  const gateSignIn = $('[data-gate-sign-in]');
   const introSub = $('.chat-intro__sub');
   const SUB_OPEN = introSub.textContent;
   const SUB_LOCKED = 'Спершу запишіться на консультацію - після заявки тут можна питати про догляд і надсилати фото. Діагноз ставить лише лікар.';
@@ -450,12 +449,7 @@
     if (!locked || !store) return;
     try { if ((await store.booking.listMine()).length) unlock(); } catch { /* stays locked */ }
   };
-  window.addEventListener('cd:user', (e) => {
-    const u = e.detail;
-    if (gateSignIn) gateSignIn.hidden = !u || !u.isAnonymous;
-    checkCloudBooking();
-  });
-  gateSignIn?.addEventListener('click', () => window.CD_SIGN_IN && window.CD_SIGN_IN('chat-gate'));
+  window.addEventListener('cd:user', checkCloudBooking);   // e.g. after «Увійти в мій щоденник»
 
   // After a booking from the diary: a note in the conversation that leads to «Мій щоденник», where the status is.
   window.addEventListener('cd:booking-success', () => {
